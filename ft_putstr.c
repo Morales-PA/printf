@@ -6,7 +6,7 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 19:04:20 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/03 19:47:27 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/11/23 15:59:54 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,5 @@
 void ft_putstr(char *str) 
 {
 	while (*str)
-	{
-		ft_putchar(*str);
-		str++;
-	}
+		ft_putchar(*str++);
 }

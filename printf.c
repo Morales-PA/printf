@@ -6,13 +6,13 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:08:12 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/03 19:59:02 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/11/23 17:47:59 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-// Va list fails with main
+// Valist fails with main
 // Diference between the const before and afer name variable
 // is argc and argv a va_list
 // Compoimd literals
@@ -33,7 +33,10 @@ int	ft_printf(char const *format, ...)
 	while (format[i])
 	{
 		if (format[i] == '%')
+		{
 			format_specicifiers(format[++i], va);
+			i++;
+		}
 		else
 			ft_putchar(format[i++]);
 		length++;

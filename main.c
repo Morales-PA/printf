@@ -5,7 +5,7 @@
 int main(void)
 {
 	
-	ft_printf("Hola %i", -120);
+	printf("Hola %x", 85);
 
 	//printf("%i",85.2);
 	//int x = strlen((char *)(&(int){85}));

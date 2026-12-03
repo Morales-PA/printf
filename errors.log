@@ -1,0 +1,1341 @@
+For % format:
+Error in test 1: ft_printf("%%"): returned: 0, but expected: 1
+Error in test 2: ft_printf(" %%"): returned: 1, but expected: 2
+Error in test 3: ft_printf("%%c"): returned: 1, but expected: 2
+Error in test 4: ft_printf("%%%%%%"): returned: 0, but expected: 3
+Error in test 5: ft_printf("%%%c", 'x'): returned: 0, but expected: 2
+For c format:
+Error in test 1: ft_printf("%c", 'x'): returned: 0, but expected: 1
+Error in test 2: ft_printf(" %c", 'x'): returned: 1, but expected: 2
+Error in test 3: ft_printf("%c ", 'x'): returned: 1, but expected: 2
+Error in test 4: ft_printf("%c%c%c", 'a', '\t', 'b'): returned: 0, but expected: 3
+Error in test 5: ft_printf("%cc%cc%c", 'a', '\t', 'b'): returned: 2, but expected: 5
+Error in test 6: ft_printf("%cs%cs%c", 'c', 'b', 'a'): returned: 2, but expected: 5
+For s format:
+Error in test 2: ft_printf("%s", (char *)NULL): Segmentation fault!
+For p format:
+Error in test 1: ft_printf("%p", ""): returned: 0, but expected: 14
+Error in test 2: ft_printf("%p", NULL): returned: 0, but expected: 5
+Error in test 2: ft_printf("%p", NULL): different memory
+expected:
+0000: 286e 696c 2900                          ->  (nil).
+yours:
+0000: 3078 3000 1111                          ->  0x0...
+
+Error in test 3: ft_printf("%p", (void *)-14523): returned: 0, but expected: 18
+Error in test 4: ft_printf("0x%p-", (void *)ULONG_MAX): returned: 3, but expected: 21
+Error in test 5: ft_printf("%pp%p%p", (void *)LONG_MAX + 423856, (void *)0, (void *)INT_MAX): returned: 1, but expected: 34
+Error in test 5: ft_printf("%pp%p%p", (void *)LONG_MAX + 423856, (void *)0, (void *)INT_MAX): different memory
+expected:
+0000: 3078 3830 3030 3030 3030 3030 3036 3737 ->  0x80000000000677
+0010: 6166 7028 6e69 6c29 3078 3766 6666 6666 ->  afp(nil)0x7fffff
+0020: 6666 00                                 ->  ff.
+yours:
+0000: 3078 3830 3030 3030 3030 3030 3036 3737 ->  0x80000000000677
+0010: 6166 7030 7830 3078 3766 6666 6666 6666 ->  afp0x00x7fffffff
+0020: 0011 11                                 ->  ...
+
+For d format:
+Error in test 1: ft_printf("%d", 0): returned: 0, but expected: 1
+Error in test 2: ft_printf("%d", -10): returned: 0, but expected: 3
+Error in test 3: ft_printf("%d", -200000): returned: 0, but expected: 7
+Error in test 4: ft_printf("%d", -6000023): returned: 0, but expected: 8
+Error in test 5: ft_printf("%d", 10): returned: 0, but expected: 2
+Error in test 6: ft_printf("%d", 10000): returned: 0, but expected: 5
+Error in test 7: ft_printf("%d", 100023): returned: 0, but expected: 6
+Error in test 8: ft_printf("%d", INT_MAX): returned: 0, but expected: 10
+Error in test 9: ft_printf("%d", INT_MIN): returned: 0, but expected: 11
+Error in test 10: ft_printf("dgs%dxx", 10): returned: 5, but expected: 7
+Error in test 11: ft_printf("%d%dd%d", 1, 2, -3): returned: 1, but expected: 5
+For i format:
+Error in test 1: ft_printf("%i", 0): returned: 0, but expected: 1
+Error in test 2: ft_printf("%i", -10): returned: 0, but expected: 3
+Error in test 3: ft_printf("%i", -200000): returned: 0, but expected: 7
+Error in test 4: ft_printf("%i", -6000023): returned: 0, but expected: 8
+Error in test 5: ft_printf("%i", 10): returned: 0, but expected: 2
+Error in test 6: ft_printf("%i", 10000): returned: 0, but expected: 5
+Error in test 7: ft_printf("%i", 100023): returned: 0, but expected: 6
+Error in test 8: ft_printf("%i", INT_MAX): returned: 0, but expected: 10
+Error in test 9: ft_printf("%i", INT_MIN): returned: 0, but expected: 11
+Error in test 10: ft_printf("dgs%ixx", 10): returned: 5, but expected: 7
+Error in test 11: ft_printf("%i%ii%i", 1, 2, -3): returned: 1, but expected: 5
+For u format:
+Error in test 1: ft_printf("%u", 0): returned: 0, but expected: 1
+Error in test 2: ft_printf("%u", -10): returned: 0, but expected: 10
+Error in test 2: ft_printf("%u", -10): different memory
+expected:
+0000: 3432 3934 3936 3732 3836 00             ->  4294967286.
+yours:
+0000: 2d31 3000 1111 1111 1111 11             ->  -10........
+
+Error in test 3: ft_printf("%u", -200000): returned: 0, but expected: 10
+Error in test 3: ft_printf("%u", -200000): different memory
+expected:
+0000: 3432 3934 3736 3732 3936 00             ->  4294767296.
+yours:
+0000: 2d32 3030 3030 3000 1111 11             ->  -200000....
+
+Error in test 4: ft_printf("%u", -6000023): returned: 0, but expected: 10
+Error in test 4: ft_printf("%u", -6000023): different memory
+expected:
+0000: 3432 3838 3936 3732 3733 00             ->  4288967273.
+yours:
+0000: 2d36 3030 3030 3233 0011 11             ->  -6000023...
+
+Error in test 5: ft_printf("%u", 10): returned: 0, but expected: 2
+Error in test 6: ft_printf("%u", 10000): returned: 0, but expected: 5
+Error in test 7: ft_printf("%u", 100023): returned: 0, but expected: 6
+Error in test 8: ft_printf("%u", INT_MAX): returned: 0, but expected: 10
+Error in test 9: ft_printf("%u", INT_MIN): returned: 0, but expected: 10
+Error in test 9: ft_printf("%u", INT_MIN): different memory
+expected:
+0000: 3231 3437 3438 3336 3438 0011           ->  2147483648..
+yours:
+0000: 2d32 3134 3734 3833 3634 3800           ->  -2147483648.
+
+Error in test 10: ft_printf("%u", UINT_MAX): returned: 0, but expected: 10
+Error in test 10: ft_printf("%u", UINT_MAX): different memory
+expected:
+0000: 3432 3934 3936 3732 3935 00             ->  4294967295.
+yours:
+0000: 2d31 0011 1111 1111 1111 11             ->  -1.........
+
+Error in test 11: ft_printf("dgs%uxx", 10): returned: 5, but expected: 7
+Error in test 12: ft_printf("%u%uu%u", 1, 2, -3): returned: 1, but expected: 13
+Error in test 12: ft_printf("%u%uu%u", 1, 2, -3): different memory
+expected:
+0000: 3132 7534 3239 3439 3637 3239 3300      ->  12u4294967293.
+yours:
+0000: 3132 752d 3300 1111 1111 1111 1111      ->  12u-3.........
+
+For x format:
+Error in test 1: ft_printf("%x", 0): returned: 0, but expected: 1
+Error in test 2: ft_printf("%x", -10): returned: 0, but expected: 8
+Error in test 2: ft_printf("%x", -10): different memory
+expected:
+0000: 6666 6666 6666 6636 0011 1111 1111 1111 ->  fffffff6........
+yours:
+0000: 6666 6666 6666 6666 6666 6666 6666 6636 ->  fffffffffffffff6
+0010: 00                                      ->  .
+
+Error in test 3: ft_printf("%x", -200000): returned: 0, but expected: 8
+Error in test 3: ft_printf("%x", -200000): different memory
+expected:
+0000: 6666 6663 6632 6330 0011 1111 1111 1111 ->  fffcf2c0........
+yours:
+0000: 6666 6666 6666 6666 6666 6663 6632 6330 ->  fffffffffffcf2c0
+0010: 00                                      ->  .
+
+Error in test 4: ft_printf("%x", -6000023): returned: 0, but expected: 8
+Error in test 4: ft_printf("%x", -6000023): different memory
+expected:
+0000: 6666 6134 3732 3639 0011 1111 1111 1111 ->  ffa47269........
+yours:
+0000: 6666 6666 6666 6666 6666 6134 3732 3639 ->  ffffffffffa47269
+0010: 00                                      ->  .
+
+Error in test 5: ft_printf("%x", 10): returned: 0, but expected: 1
+Error in test 6: ft_printf("%x", 10000): returned: 0, but expected: 4
+Error in test 7: ft_printf("%x", 100023): returned: 0, but expected: 5
+Error in test 8: ft_printf("%x", 0xabcdef): returned: 0, but expected: 6
+Error in test 9: ft_printf("%x", 0x7fedcba1): returned: 0, but expected: 8
+Error in test 10: ft_printf("%x", INT_MAX): returned: 0, but expected: 8
+Error in test 11: ft_printf("%x", INT_MIN): returned: 0, but expected: 8
+Error in test 11: ft_printf("%x", INT_MIN): different memory
+expected:
+0000: 3830 3030 3030 3030 0011 1111 1111 1111 ->  80000000........
+yours:
+0000: 6666 6666 6666 6666 3830 3030 3030 3030 ->  ffffffff80000000
+0010: 00                                      ->  .
+
+Error in test 12: ft_printf("%x", UINT_MAX): returned: 0, but expected: 8
+Error in test 12: ft_printf("%x", UINT_MAX): different memory
+expected:
+0000: 6666 6666 6666 6666 0011 1111 1111 1111 ->  ffffffff........
+yours:
+0000: 6666 6666 6666 6666 6666 6666 6666 6666 ->  ffffffffffffffff
+0010: 00                                      ->  .
+
+Error in test 13: ft_printf("dgs%xxx", 10): returned: 5, but expected: 6
+Error in test 14: ft_printf("%x%xx%x", 1, 2, -3): returned: 1, but expected: 11
+Error in test 14: ft_printf("%x%xx%x", 1, 2, -3): different memory
+expected:
+0000: 3132 7866 6666 6666 6666 6400 1111 1111 ->  12xfffffffd.....
+yours:
+0000: 3132 7866 6666 6666 6666 6666 6666 6666 ->  12xfffffffffffff
+0010: 6666 6400                               ->  ffd.
+
+For X format:
+Error in test 1: ft_printf("%X", 0): returned: 0, but expected: 1
+Error in test 2: ft_printf("%X", -10): returned: 0, but expected: 8
+Error in test 3: ft_printf("%X", -200000): returned: 0, but expected: 8
+Error in test 4: ft_printf("%X", -6000023): returned: 0, but expected: 8
+Error in test 5: ft_printf("%X", 10): returned: 0, but expected: 1
+Error in test 6: ft_printf("%X", 10000): returned: 0, but expected: 4
+Error in test 7: ft_printf("%X", 100023): returned: 0, but expected: 5
+Error in test 8: ft_printf("%X", 0xabcdef): returned: 0, but expected: 6
+Error in test 9: ft_printf("%X", 0x7fedcba1): returned: 0, but expected: 8
+Error in test 10: ft_printf("%X", INT_MAX): returned: 0, but expected: 8
+Error in test 11: ft_printf("%X", INT_MIN): returned: 0, but expected: 8
+Error in test 12: ft_printf("%X", UINT_MAX): returned: 0, but expected: 8
+Error in test 13: ft_printf("dgs%Xxx", 10): returned: 5, but expected: 6
+Error in test 14: ft_printf("%X%Xx%X", 1, 2, -3): returned: 1, but expected: 11
+For random:
+Error in test 1: ft_printf("I7rm%uS+%im/", -1333513605, 192359084): returned: 8, but expected: 27
+Error in test 1: ft_printf("I7rm%uS+%im/", -1333513605, 192359084): different memory
+expected:
+0000: 4937 726d 3239 3631 3435 3336 3931 532b ->  I7rm2961453691S+
+0010: 3139 3233 3539 3038 346d 2f00 11        ->  192359084m/..
+yours:
+0000: 4937 726d 2d31 3333 3335 3133 3630 3553 ->  I7rm-1333513605S
+0010: 2b31 3932 3335 3930 3834 6d2f 00        ->  +192359084m/.
+
+Error in test 2: ft_printf("E%x%iC)\n5H%ig*L2KLlT`%%gI%p<cJUDRXGd", 1266818397, 286352655, 1327945494, (void *)-5418019398559220844): returned: 26, but expected: 72
+Error in test 3: ft_printf("2%%nG5R%cNaj]", -926886920): returned: 9, but expected: 11
+Error in test 4: ft_printf(":)zH4+A8%p{,P;%p3\vh%%iG#^jBq", (void *)-2598835134748048689, (void *)-2710065832672262892): returned: 22, but expected: 59
+Error in test 5: ft_printf("&b%uRT\tL%de#]\vS?\t\r%c/N%X4)|\rQ%i&f^%i/i\f'y^!PC%%T_\r8)&_%u<VrWVd$'*!%xOxF<;A*%xR+<Q'z", 979967769, -1524979263, -1507922766, 327810830, 530800778, 2024257926, 1095156478, 393403348, -1387815305): returned: 63, but expected: 138
+Error in test 5: ft_printf("&b%uRT\tL%de#]\vS?\t\r%c/N%X4)|\rQ%i&f^%i/i\f'y^!PC%%T_\r8)&_%u<VrWVd$'*!%xOxF<;A*%xR+<Q'z", 979967769, -1524979263, -1507922766, 327810830, 530800778, 2024257926, 1095156478, 393403348, -1387815305): different memory
+expected:
+0000: 2662 3937 3939 3637 3736 3952 5409 4c2d ->  &b979967769RT.L-
+0010: 3135 3234 3937 3932 3633 6523 5d0b 533f ->  1524979263e#].S?
+0020: 090d b22f 4e31 3338 3946 4630 4534 297c ->  .../N1389FF0E4)|
+0030: 0d51 3533 3038 3030 3737 3826 665e 3230 ->  .Q530800778&f^20
+0040: 3234 3235 3739 3236 2f69 0c27 795e 2150 ->  24257926/i.'y^!P
+0050: 4325 545f 0d38 2926 5f31 3039 3531 3536 ->  C%T_.8)&_1095156
+0060: 3437 383c 5672 5756 6424 272a 2131 3737 ->  478<VrWVd$'*!177
+0070: 3264 6264 344f 7846 3c3b 412a 6164 3437 ->  2dbd4OxF<;A*ad47
+0080: 3965 3737 522b 3c51 277a 0011 1111 1111 ->  9e77R+<Q'z......
+yours:
+0000: 2662 3937 3939 3637 3736 3952 5409 4c2d ->  &b979967769RT.L-
+0010: 3135 3234 3937 3932 3633 6523 5d0b 533f ->  1524979263e#].S?
+0020: 090d b22f 4e31 3338 3946 4630 4534 297c ->  .../N1389FF0E4)|
+0030: 0d51 3533 3038 3030 3737 3826 665e 3230 ->  .Q530800778&f^20
+0040: 3234 3235 3739 3236 2f69 0c27 795e 2150 ->  24257926/i.'y^!P
+0050: 4325 545f 0d38 2926 5f31 3039 3531 3536 ->  C%T_.8)&_1095156
+0060: 3437 383c 5672 5756 6424 272a 2131 3737 ->  478<VrWVd$'*!177
+0070: 3264 6264 344f 7846 3c3b 412a 6666 6666 ->  2dbd4OxF<;A*ffff
+0080: 6666 6666 6164 3437 3965 3737 522b 3c51 ->  ffffad479e77R+<Q
+0090: 277a 00                                 ->  'z.
+
+Error in test 6: ft_printf(",Z1oO%dh?)%uxG%%nH%i2c<b,Fnh", 1056226508, -1427778269, -2013484690): returned: 20, but expected: 52
+Error in test 6: ft_printf(",Z1oO%dh?)%uxG%%nH%i2c<b,Fnh", 1056226508, -1427778269, -2013484690): different memory
+expected:
+0000: 2c5a 316f 4f31 3035 3632 3236 3530 3868 ->  ,Z1oO1056226508h
+0010: 3f29 3238 3637 3138 3930 3237 7847 256e ->  ?)2867189027xG%n
+0020: 482d 3230 3133 3438 3436 3930 3263 3c62 ->  H-20134846902c<b
+0030: 2c46 6e68 0011                          ->  ,Fnh..
+yours:
+0000: 2c5a 316f 4f31 3035 3632 3236 3530 3868 ->  ,Z1oO1056226508h
+0010: 3f29 2d31 3432 3737 3738 3236 3978 4725 ->  ?)-1427778269xG%
+0020: 6e48 2d32 3031 3334 3834 3639 3032 633c ->  nH-20134846902c<
+0030: 622c 466e 6800                          ->  b,Fnh.
+
+Error in test 7: ft_printf("%cu%iJVD5n)glyK", 1409917173, 421631771): returned: 11, but expected: 21
+Error in test 8: ft_printf("\fpwL_%s}Wg%pU%%Dc@-MCfX", "YS4@\vw8P\nq6LWi_!:zgV{:^vLcwB\n9c4gP=Tsl#\f\rcD}WE", (void *)7593981214888278659): returned: 17, but expected: 82
+Error in test 9: ft_printf("JVyCS[P,%iPl%ii%u\tY#]qd|"", 2101069657, -952884241, -709553797): returned: 19, but expected: 49
+Error in test 9: ft_printf("JVyCS[P,%iPl%ii%u\tY#]qd|"", 2101069657, -952884241, -709553797): different memory
+expected:
+0000: 4a56 7943 535b 502c 3231 3031 3036 3936 ->  JVyCS[P,21010696
+0010: 3537 506c 2d39 3532 3838 3432 3431 6933 ->  57Pl-952884241i3
+0020: 3538 3534 3133 3439 3909 5923 5d71 647c ->  585413499.Y#]qd|
+0030: 2200                                    ->  ".
+yours:
+0000: 4a56 7943 535b 502c 3231 3031 3036 3936 ->  JVyCS[P,21010696
+0010: 3537 506c 2d39 3532 3838 3432 3431 692d ->  57Pl-952884241i-
+0020: 3730 3935 3533 3739 3709 5923 5d71 647c ->  709553797.Y#]qd|
+0030: 2200                                    ->  ".
+
+Error in test 10: ft_printf("5O`yN$@B^7%s>&>D%c<jHb\@%iD%c_lc`\t%d{%%bmCF#B5[%c&W! YFI8%cyF(\tW%X-x"u!S%x/", "'{VU\\#B\nq?b4 Or\t tf>U) K86EQ~T'/O", 1619870372, 1673148362, 394427562, 76908110, -134714352, -677384308, 1153171477, 1784239719): returned: 55, but expected: 127
+Error in test 11: ft_printf("%pcG2$H^0Ft+%sFY4Xq{a%X", (void *)-6053831987619232530, "@aa\nm$w(XDH{`Y4Y=0qj2\rD\"DVPoWe?\"32V$:xp>]{At[b\f/tgDsX/\\", 2021265076): returned: 17, but expected: 98
+Error in test 12: ft_printf("O\r\tp-`!f%p%iO99a%X$", (void *)7372442870675165220, -1040736196, -1328136623): returned: 13, but expected: 50
+Error in test 13: ft_printf("!yy=<q\tMGY%%u[%%':<M}9PN2u%X13{%xs8Z%d,[p", 458337229, -2058262929, 1370575998): returned: 31, but expected: 59
+Error in test 13: ft_printf("!yy=<q\tMGY%%u[%%':<M}9PN2u%X13{%xs8Z%d,[p", 458337229, -2058262929, 1370575998): different memory
+expected:
+0000: 2179 793d 3c71 094d 4759 2575 5b25 273a ->  !yy=<q.MGY%u[%':
+0010: 3c4d 7d39 504e 3275 3142 3531 4142 4344 ->  <M}9PN2u1B51ABCD
+0020: 3133 7b38 3535 3136 3636 6673 385a 3133 ->  13{8551666fs8Z13
+0030: 3730 3537 3539 3938 2c5b 7000 1111 1111 ->  70575998,[p.....
+yours:
+0000: 2179 793d 3c71 094d 4759 2575 5b25 273a ->  !yy=<q.MGY%u[%':
+0010: 3c4d 7d39 504e 3275 3142 3531 4142 4344 ->  <M}9PN2u1B51ABCD
+0020: 3133 7b66 6666 6666 6666 6638 3535 3136 ->  13{ffffffff85516
+0030: 3636 6673 385a 3133 3730 3537 3539 3938 ->  66fs8Z1370575998
+0040: 2c5b 7000                               ->  ,[p.
+
+Error in test 14: ft_printf("/b\vv!xF%c$1\vpxT%x%i2C?.>C%%%i2o"0", 1473416990, 1467775784, 666202930, 920508590): returned: 23, but expected: 51
+Error in test 15: ft_printf("D[%%%X-8v\t16$6rb%%BB[", -6691006): returned: 15, but expected: 25
+Error in test 16: ft_printf("3%ul2_IPH.,"'%d*vd}%sy0m!a>;h%cv\%xtNH6+0?'~", -233733807, -438231268, "$e\tg/Z3ndd}4TS5C'Tof9Q\rY\"![''Fv?o7KpKtl+g47W\t~", -1927909069, -614427639): returned: 34, but expected: 109
+Error in test 16: ft_printf("3%ul2_IPH.,"'%d*vd}%sy0m!a>;h%cv\%xtNH6+0?'~", -233733807, -438231268, "$e\tg/Z3ndd}4TS5C'Tof9Q\rY\"![''Fv?o7KpKtl+g47W\t~", -1927909069, -614427639): different memory
+expected:
+0000: 3334 3036 3132 3333 3438 396c 325f 4950 ->  34061233489l2_IP
+0010: 482e 2c22 272d 3433 3832 3331 3236 382a ->  H.,"'-438231268*
+0020: 7664 7d24 6509 672f 5a33 6e64 647d 3454 ->  vd}$e.g/Z3ndd}4T
+0030: 5335 4327 546f 6639 510d 5922 215b 2727 ->  S5C'Tof9Q.Y"![''
+0040: 4676 3f6f 374b 704b 746c 2b67 3437 5709 ->  Fv?o7KpKtl+g47W.
+0050: 7e79 306d 2161 3e3b 6833 765c 6462 3630 ->  ~y0m!a>;h3v\db60
+0060: 3934 3039 744e 4836 2b30 3f27 7e00 1111 ->  9409tNH6+0?'~...
+yours:
+0000: 332d 3233 3337 3333 3830 376c 325f 4950 ->  3-233733807l2_IP
+0010: 482e 2c22 272d 3433 3832 3331 3236 382a ->  H.,"'-438231268*
+0020: 7664 7d24 6509 672f 5a33 6e64 647d 3454 ->  vd}$e.g/Z3ndd}4T
+0030: 5335 4327 546f 6639 510d 5922 215b 2727 ->  S5C'Tof9Q.Y"![''
+0040: 4676 3f6f 374b 704b 746c 2b67 3437 5709 ->  Fv?o7KpKtl+g47W.
+0050: 7e79 306d 2161 3e3b 6833 765c 6666 6666 ->  ~y0m!a>;h3v\ffff
+0060: 6666 6666 6462 3630 3934 3039 744e 4836 ->  ffffdb609409tNH6
+0070: 2b30 3f27 7e00                          ->  +0?'~.
+
+Error in test 17: ft_printf("LK^%d%xK%xx%sP4o .H%cS5%s+ew0YT*%pS. p8", 985015521, -1135928565, -1513476400, ":o zG*M\"&wA", 202614788, "\tW{\ri8'!zaaH3nXn6&i*+;M`g/)\n4h7*\\\\b0#xt_#-'Di*:S~H0-xd>L~#,YaIZZ\rRnDGW!;>1='Cs!bEW\tjZuui", (void *)-8465210258874732495): returned: 25, but expected: 168
+Error in test 17: ft_printf("LK^%d%xK%xx%sP4o .H%cS5%s+ew0YT*%pS. p8", 985015521, -1135928565, -1513476400, ":o zG*M\"&wA", 202614788, "\tW{\ri8'!zaaH3nXn6&i*+;M`g/)\n4h7*\\\\b0#xt_#-'Di*:S~H0-xd>L~#,YaIZZ\rRnDGW!;>1='Cs!bEW\tjZuui", (void *)-8465210258874732495): different memory
+expected:
+0000: 4c4b 5e39 3835 3031 3535 3231 6263 3462 ->  LK^985015521bc4b
+0010: 3162 3062 4b61 3563 6132 6564 3078 3a6f ->  1b0bKa5ca2ed0x:o
+0020: 207a 472a 4d22 2677 4150 346f 202e 4804 ->   zG*M"&wAP4o .H.
+0030: 5335 0957 7b0d 6938 2721 7a61 6148 336e ->  S5.W{.i8'!zaaH3n
+0040: 586e 3626 692a 2b3b 4d60 672f 290a 3468 ->  Xn6&i*+;M`g/).4h
+0050: 372a 5c5c 6230 2378 745f 232d 2744 692a ->  7*\\b0#xt_#-'Di*
+0060: 3a53 7e48 302d 7864 3e4c 7e23 2c59 6149 ->  :S~H0-xd>L~#,YaI
+0070: 5a5a 0d52 6e44 4757 213b 3e31 3d27 4373 ->  ZZ.RnDGW!;>1='Cs
+0080: 2162 4557 096a 5a75 7569 2b65 7730 5954 ->  !bEW.jZuui+ew0YT
+0090: 2a30 7838 6138 3538 3831 6563 3263 3737 ->  *0x8a85881ec2c77
+00a0: 3033 3153 2e20 7038 0011 1111 1111 1111 ->  031S. p8........
+yours:
+0000: 4c4b 5e39 3835 3031 3535 3231 6666 6666 ->  LK^985015521ffff
+0010: 6666 6666 6263 3462 3162 3062 4b66 6666 ->  ffffbc4b1b0bKfff
+0020: 6666 6666 6661 3563 6132 6564 3078 3a6f ->  fffffa5ca2ed0x:o
+0030: 207a 472a 4d22 2677 4150 346f 202e 4804 ->   zG*M"&wAP4o .H.
+0040: 5335 0957 7b0d 6938 2721 7a61 6148 336e ->  S5.W{.i8'!zaaH3n
+0050: 586e 3626 692a 2b3b 4d60 672f 290a 3468 ->  Xn6&i*+;M`g/).4h
+0060: 372a 5c5c 6230 2378 745f 232d 2744 692a ->  7*\\b0#xt_#-'Di*
+0070: 3a53 7e48 302d 7864 3e4c 7e23 2c59 6149 ->  :S~H0-xd>L~#,YaI
+0080: 5a5a 0d52 6e44 4757 213b 3e31 3d27 4373 ->  ZZ.RnDGW!;>1='Cs
+0090: 2162 4557 096a 5a75 7569 2b65 7730 5954 ->  !bEW.jZuui+ew0YT
+00a0: 2a30 7838 6138 3538 3831 6563 3263 3737 ->  *0x8a85881ec2c77
+00b0: 3033 3153 2e20 7038 00                  ->  031S. p8.
+
+Error in test 18: ft_printf("t.Y%%=(e+\n^EZ!%xjV[s%d3FEu%c%x_1)LCGuj%uP3uvXA%sx#"R%cr4zunBg_%pp|rM%s$d$n!", 1383412488, -1458542548, -626474044, 1361505888, 264498290, "_86VJ[l>AeTF'wFN(~\fXI\"w#rg^:+", -1249159615, (void *)4169048488471216384, "'~\v"): returned: 55, but expected: 144
+Error in test 19: ft_printf(" e_%paf}h#U%puTt]c%cyYIND-"3jp", (void *)-7273542747695685080, (void *)-6580364419397939868, -1058145080): returned: 24, but expected: 61
+Error in test 20: ft_printf("PwF[%u'i%X5", -369151316, -1840782847): returned: 7, but expected: 25
+Error in test 20: ft_printf("PwF[%u'i%X5", -369151316, -1840782847): different memory
+expected:
+0000: 5077 465b 3339 3235 3831 3539 3830 2769 ->  PwF[3925815980'i
+0010: 3932 3437 4532 3031 3500                ->  9247E2015.
+yours:
+0000: 5077 465b 2d33 3639 3135 3133 3136 2769 ->  PwF[-369151316'i
+0010: 3932 3437 4532 3031 3500                ->  9247E2015.
+
+Error in test 21: ft_printf("M8nq)|P(m%%yJwdRFZ%s2z%xf%%JC,hBhIqA0%d8*6{>ma)c|%i`v2;3#'R F%p2P_c.%uY", "V\t>[v<L|>H@", 1592108521, -313100658, 304278376, (void *)-2981605782869920820, -217227129): returned: 55, but expected: 123
+Error in test 21: ft_printf("M8nq)|P(m%%yJwdRFZ%s2z%xf%%JC,hBhIqA0%d8*6{>ma)c|%i`v2;3#'R F%p2P_c.%uY", "V\t>[v<L|>H@", 1592108521, -313100658, 304278376, (void *)-2981605782869920820, -217227129): different memory
+expected:
+0000: 4d38 6e71 297c 5028 6d25 794a 7764 5246 ->  M8nq)|P(m%yJwdRF
+0010: 5a56 093e 5b76 3c4c 7c3e 4840 327a 3565 ->  ZV.>[v<L|>H@2z5e
+0020: 6535 6135 6539 6625 4a43 2c68 4268 4971 ->  e5a5e9f%JC,hBhIq
+0030: 4130 2d33 3133 3130 3036 3538 382a 367b ->  A0-3131006588*6{
+0040: 3e6d 6129 637c 3330 3432 3738 3337 3660 ->  >ma)c|304278376`
+0050: 7632 3b33 2327 5220 4630 7864 3639 6633 ->  v2;3#'R F0xd69f3
+0060: 3535 3637 3363 3962 3363 6332 505f 632e ->  55673c9b3cc2P_c.
+0070: 3430 3737 3734 3031 3637 5900           ->  4077740167Y.
+yours:
+0000: 4d38 6e71 297c 5028 6d25 794a 7764 5246 ->  M8nq)|P(m%yJwdRF
+0010: 5a56 093e 5b76 3c4c 7c3e 4840 327a 3565 ->  ZV.>[v<L|>H@2z5e
+0020: 6535 6135 6539 6625 4a43 2c68 4268 4971 ->  e5a5e9f%JC,hBhIq
+0030: 4130 2d33 3133 3130 3036 3538 382a 367b ->  A0-3131006588*6{
+0040: 3e6d 6129 637c 3330 3432 3738 3337 3660 ->  >ma)c|304278376`
+0050: 7632 3b33 2327 5220 4630 7864 3639 6633 ->  v2;3#'R F0xd69f3
+0060: 3535 3637 3363 3962 3363 6332 505f 632e ->  55673c9b3cc2P_c.
+0070: 2d32 3137 3232 3731 3239 5900           ->  -217227129Y.
+
+Error in test 22: ft_printf("]afYM\v=e .%xNQ5D}d=f%X|YHD\nS&w%%4h<0\r6(", -1170008296, -1654249541): returned: 33, but expected: 50
+Error in test 22: ft_printf("]afYM\v=e .%xNQ5D}d=f%X|YHD\nS&w%%4h<0\r6(", -1170008296, -1654249541): different memory
+expected:
+0000: 5d61 6659 4d0b 3d65 202e 6261 3433 3137 ->  ]afYM.=e .ba4317
+0010: 3138 4e51 3544 7d64 3d66 3944 3636 3237 ->  18NQ5D}d=f9D6627
+0020: 4242 7c59 4844 0a53 2677 2534 683c 300d ->  BB|YHD.S&w%4h<0.
+0030: 3628 0011 1111 1111 1111 11             ->  6(.........
+yours:
+0000: 5d61 6659 4d0b 3d65 202e 6666 6666 6666 ->  ]afYM.=e .ffffff
+0010: 6666 6261 3433 3137 3138 4e51 3544 7d64 ->  ffba431718NQ5D}d
+0020: 3d66 3944 3636 3237 4242 7c59 4844 0a53 ->  =f9D6627BB|YHD.S
+0030: 2677 2534 683c 300d 3628 00             ->  &w%4h<0.6(.
+
+Error in test 23: ft_printf("k%c]TD<lN%d<n3OolfY(l%ijg@*{v\v", -2100483599, -2129300292, -1871232352): returned: 24, but expected: 47
+Error in test 24: ft_printf("\f%X%xZ46N58+%u367~f\vzB%x[un|%dI0A4%dy'4bOW%cp\n~yC%i(?-Y32\tOF%%3:2>BB0R6%s/(M5LV", -1275684896, -1609617573, 1784738459, -2094557499, -510213113, 2007657804, 908050837, -1869609443, "G|(1~To@kzxN"): returned: 59, but expected: 138
+Error in test 24: ft_printf("\f%X%xZ46N58+%u367~f\vzB%x[un|%dI0A4%dy'4bOW%cp\n~yC%i(?-Y32\tOF%%3:2>BB0R6%s/(M5LV", -1275684896, -1609617573, 1784738459, -2094557499, -510213113, 2007657804, 908050837, -1869609443, "G|(1~To@kzxN"): different memory
+expected:
+0000: 0c42 3346 3639 3745 3061 3030 6632 6635 ->  .B3F697E0a00f2f5
+0010: 625a 3436 4e35 382b 3137 3834 3733 3834 ->  bZ46N58+17847384
+0020: 3539 3336 377e 660b 7a42 3833 3237 3936 ->  59367~f.zB832796
+0030: 6335 5b75 6e7c 2d35 3130 3231 3331 3133 ->  c5[un|-510213113
+0040: 4930 4134 3230 3037 3635 3738 3034 7927 ->  I0A42007657804y'
+0050: 3462 4f57 9570 0a7e 7943 2d31 3836 3936 ->  4bOW.p.~yC-18696
+0060: 3039 3434 3328 3f2d 5933 3209 4f46 2533 ->  09443(?-Y32.OF%3
+0070: 3a32 3e42 4230 5236 477c 2831 7e54 6f40 ->  :2>BB0R6G|(1~To@
+0080: 6b7a 784e 2f28 4d35 4c56 0011 1111 1111 ->  kzxN/(M5LV......
+yours:
+0000: 0c42 3346 3639 3745 3066 6666 6666 6666 ->  .B3F697E0fffffff
+0010: 6661 3030 6632 6635 625a 3436 4e35 382b ->  fa00f2f5bZ46N58+
+0020: 3137 3834 3733 3834 3539 3336 377e 660b ->  1784738459367~f.
+0030: 7a42 6666 6666 6666 6666 3833 3237 3936 ->  zBffffffff832796
+0040: 6335 5b75 6e7c 2d35 3130 3231 3331 3133 ->  c5[un|-510213113
+0050: 4930 4134 3230 3037 3635 3738 3034 7927 ->  I0A42007657804y'
+0060: 3462 4f57 9570 0a7e 7943 2d31 3836 3936 ->  4bOW.p.~yC-18696
+0070: 3039 3434 3328 3f2d 5933 3209 4f46 2533 ->  09443(?-Y32.OF%3
+0080: 3a32 3e42 4230 5236 477c 2831 7e54 6f40 ->  :2>BB0R6G|(1~To@
+0090: 6b7a 784e 2f28 4d35 4c56 00             ->  kzxN/(M5LV.
+
+Error in test 25: ft_printf("F2zq7 $.%sXYIKvi u%xf%Xno<o0~(9%X8u-m?;\v%im%X\rb%p7l\%us", "Q\v(Wb\r|Erh%zU%lNIw*/?;'F\t2b<i{{*/}O-9; N\f,LG3zmI^T", 1509908312, 269907150, 858163929, -1479301004, -201655401, (void *)7331884599813660449, 1890683853): returned: 39, but expected: 160
+Error in test 26: ft_printf("OB,rI!%if`S%s<9x%ce!bx%c&j<AhE$I%uz%x~%%:", -1851301247, "_)E-[f?s", -507911698, 653174728, -5508399, -827769126): returned: 27, but expected: 67
+Error in test 26: ft_printf("OB,rI!%if`S%s<9x%ce!bx%c&j<AhE$I%uz%x~%%:", -1851301247, "_)E-[f?s", -507911698, 653174728, -5508399, -827769126): different memory
+expected:
+0000: 4f42 2c72 4921 2d31 3835 3133 3031 3234 ->  OB,rI!-185130124
+0010: 3766 6053 5f29 452d 5b66 3f73 3c39 78ee ->  7f`S_)E-[f?s<9x.
+0020: 6521 6278 c826 6a3c 4168 4524 4934 3238 ->  e!bx.&j<AhE$I428
+0030: 3934 3538 3839 377a 6365 6139 3365 6461 ->  9458897zcea93eda
+0040: 7e25 3a00 1111 1111 1111                ->  ~%:.......
+yours:
+0000: 4f42 2c72 4921 2d31 3835 3133 3031 3234 ->  OB,rI!-185130124
+0010: 3766 6053 5f29 452d 5b66 3f73 3c39 78ee ->  7f`S_)E-[f?s<9x.
+0020: 6521 6278 c826 6a3c 4168 4524 492d 3535 ->  e!bx.&j<AhE$I-55
+0030: 3038 3339 397a 6666 6666 6666 6666 6365 ->  08399zffffffffce
+0040: 6139 3365 6461 7e25 3a00                ->  a93eda~%:.
+
+Error in test 27: ft_printf("Ra%p}flf%imk+kt'a", (void *)1875485990619332903, -122976622): returned: 13, but expected: 41
+Error in test 28: ft_printf(""Ha3/nTV* %il{g:2'|%%V4~iv%u1S%s;r#%suS%sRs*~eCKV", -1804302369, 977032561, "fq;./-n>/q=)+>~~f+ZOPp'JYxA!^i\fO_`;_Z([o~FuilmQf',z'L'cR6\tOqZTLI<}QO@\n! :% YPMjyz<\r\tHM0'c", "z\n\"}GP\fxt=#\f}ofbmH<6z\\rKdGC*9a-Yz>F\"lq)C", "V$8\ry`Zgn]+\n>\r>F\ry\\T\t@]8EmCv4:S,IO]G\fgpT&Ht\t3Z+#~j"): returned: 37, but expected: 237
+Error in test 29: ft_printf("yKyC 4_%i%cm%xrM|9 n\nL", -1248209508, -1880437211, 1850542545): returned: 16, but expected: 36
+Error in test 30: ft_printf("w'vT&s!%%nXqj{lK\f\t[%p", (void *)-63043630155473873): returned: 17, but expected: 36
+Error in test 31: ft_printf("[wk%%g4l)D4w@%s%inL9(%u\v?w'K\r%in(M9\t_C}%dpv%i2/%i%c!LExfj^e%xP}", ".=}\tjD/$&#\\!dXA)@`]!1-?oc'+f|\n.D2\n_-*IR\"}sl-", -1909187744, -1711504860, 1114969715, 1617061685, -1162353116, 1768042607, -623361997, 463247299): returned: 43, but expected: 159
+Error in test 31: ft_printf("[wk%%g4l)D4w@%s%inL9(%u\v?w'K\r%in(M9\t_C}%dpv%i2/%i%c!LExfj^e%xP}", ".=}\tjD/$&#\\!dXA)@`]!1-?oc'+f|\n.D2\n_-*IR\"}sl-", -1909187744, -1711504860, 1114969715, 1617061685, -1162353116, 1768042607, -623361997, 463247299): different memory
+expected:
+0000: 5b77 6b25 6734 6c29 4434 7740 2e3d 7d09 ->  [wk%g4l)D4w@.=}.
+0010: 6a44 2f24 2623 5c21 6458 4129 4060 5d21 ->  jD/$&#\!dXA)@`]!
+0020: 312d 3f6f 6327 2b66 7c0a 2e44 320a 5f2d ->  1-?oc'+f|..D2._-
+0030: 2a49 5222 7d73 6c2d 2d31 3930 3931 3837 ->  *IR"}sl--1909187
+0040: 3734 346e 4c39 2832 3538 3334 3632 3433 ->  744nL9(258346243
+0050: 360b 3f77 274b 0d31 3131 3439 3639 3731 ->  6.?w'K.111496971
+0060: 356e 284d 3909 5f43 7d31 3631 3730 3631 ->  5n(M9._C}1617061
+0070: 3638 3570 762d 3131 3632 3335 3331 3136 ->  685pv-1162353116
+0080: 322f 3137 3638 3034 3236 3037 3321 4c45 ->  2/17680426073!LE
+0090: 7866 6a5e 6531 6239 6339 3763 3350 7d00 ->  xfj^e1b9c97c3P}.
+yours:
+0000: 5b77 6b25 6734 6c29 4434 7740 2e3d 7d09 ->  [wk%g4l)D4w@.=}.
+0010: 6a44 2f24 2623 5c21 6458 4129 4060 5d21 ->  jD/$&#\!dXA)@`]!
+0020: 312d 3f6f 6327 2b66 7c0a 2e44 320a 5f2d ->  1-?oc'+f|..D2._-
+0030: 2a49 5222 7d73 6c2d 2d31 3930 3931 3837 ->  *IR"}sl--1909187
+0040: 3734 346e 4c39 282d 3137 3131 3530 3438 ->  744nL9(-17115048
+0050: 3630 0b3f 7727 4b0d 3131 3134 3936 3937 ->  60.?w'K.11149697
+0060: 3135 6e28 4d39 095f 437d 3136 3137 3036 ->  15n(M9._C}161706
+0070: 3136 3835 7076 2d31 3136 3233 3533 3131 ->  1685pv-116235311
+0080: 3632 2f31 3736 3830 3432 3630 3733 214c ->  62/17680426073!L
+0090: 4578 666a 5e65 3162 3963 3937 6333 507d ->  Exfj^e1b9c97c3P}
+00a0: 00                                      ->  .
+
+Error in test 32: ft_printf("4G07FR\vH%x"^e2%%k:XN cVy%cR.%%<\vf\fFi%uUub\v0g#@<", -1486414159, -888704310, 327240585): returned: 37, but expected: 57
+Error in test 32: ft_printf("4G07FR\vH%x"^e2%%k:XN cVy%cR.%%<\vf\fFi%uUub\v0g#@<", -1486414159, -888704310, 327240585): different memory
+expected:
+0000: 3447 3037 4652 0b48 6137 3637 3165 6231 ->  4G07FR.Ha7671eb1
+0010: 225e 6532 256b 3a58 4e20 6356 79ca 522e ->  "^e2%k:XN cVy.R.
+0020: 253c 0b66 0c46 6933 3237 3234 3035 3835 ->  %<.f.Fi327240585
+0030: 5575 620b 3067 2340 3c00 1111 1111 1111 ->  Uub.0g#@<.......
+yours:
+0000: 3447 3037 4652 0b48 6666 6666 6666 6666 ->  4G07FR.Hffffffff
+0010: 6137 3637 3165 6231 225e 6532 256b 3a58 ->  a7671eb1"^e2%k:X
+0020: 4e20 6356 79ca 522e 253c 0b66 0c46 6933 ->  N cVy.R.%<.f.Fi3
+0030: 3237 3234 3035 3835 5575 620b 3067 2340 ->  27240585Uub.0g#@
+0040: 3c00                                    ->  <.
+
+Error in test 33: ft_printf("{[t(^NM%u\nSOp%XEJ6'wz;?)i", -1166755228, 955283656): returned: 21, but expected: 39
+Error in test 33: ft_printf("{[t(^NM%u\nSOp%XEJ6'wz;?)i", -1166755228, 955283656): different memory
+expected:
+0000: 7b5b 7428 5e4e 4d33 3132 3832 3132 3036 ->  {[t(^NM312821206
+0010: 380a 534f 7033 3846 3037 3843 3845 4a36 ->  8.SOp38F078C8EJ6
+0020: 2777 7a3b 3f29 6900 11                  ->  'wz;?)i..
+yours:
+0000: 7b5b 7428 5e4e 4d2d 3131 3636 3735 3532 ->  {[t(^NM-11667552
+0010: 3238 0a53 4f70 3338 4630 3738 4338 454a ->  28.SOp38F078C8EJ
+0020: 3627 777a 3b3f 2969 00                  ->  6'wz;?)i.
+
+Error in test 34: ft_printf("9y\n5'%dw0|t3n%uP\v\xwh(%d)C'+QT:\v%cXI^<[%i\ta(v|\r,\v&%sx/Z-]"/M%un\tH\v$?S:y", 62089818, 1204508722, 1035943144, -916839332, -439404412, "6*`{@F\\\f+H[ywGnNwcDz\r.Alp27nM2f.(\vr`T`4\tit.@IYcL)7\v", 882196584): returned: 57, but expected: 156
+Error in test 35: ft_printf("rH{o8~\%X<D%si V@}/C3z?%sG%X{j:G.|xZ%dU*c[D][&", 155965015, "H9^_3<Wh3V*q1c-[48^>,-,vnc0z}cdx<gvZ6\\z..q&~7A!Gl3N=<nQoUO\vO`H+uwMj>B5\"L&_BE|>-", "l1ic{\v#I9% ZB;V3$dz,/Gss([J#X}wfY(yIy//y,FM>7#t[uM&", -635163224, -2053111053): returned: 36, but expected: 192
+Error in test 36: ft_printf(" .U6azlw%p[t%u88r#k", (void *)-3061550308535468356, 1863515238): returned: 15, but expected: 43
+Error in test 37: ft_printf("]\r018:oa5%sy2bpL9SXO%pN+?%iAaR.,$%XRfr9sokS%cQ^#n\f8M.w8%sQ%%\n\t.rmu?%%$AY%dMd05T", "/;1c3N|{|y&-v>rW4$,", (void *)-7988096511958670423, 359214339, 340985976, 42697875, ")C\fTGT1;\vC]o4-/)itG#\f`9q8oFZWR\nM", 1528531185): returned: 61, but expected: 160
+Error in test 38: ft_printf("%i%xu)x\nJn%dp1&#y\vH%x%xa%i|g`%sUx_xu%X|8", -2063595833, 1756502412, -1498750321, -1672778616, -219596967, 1749288996, "lO^>kL}6==q9TwV@>LC^ $B'%G8\txH2ESu\nyM&\tA.]~.b3Pl5L<a:.\tuvem1f\n*}}o0lpuE=eg?\\Vq-z}%`o", -1750630837): returned: 24, but expected: 172
+Error in test 38: ft_printf("%i%xu)x\nJn%dp1&#y\vH%x%xa%i|g`%sUx_xu%X|8", -2063595833, 1756502412, -1498750321, -1672778616, -219596967, 1749288996, "lO^>kL}6==q9TwV@>LC^ $B'%G8\txH2ESu\nyM&\tA.]~.b3Pl5L<a:.\tuvem1f\n*}}o0lpuE=eg?\\Vq-z}%`o", -1750630837): different memory
+expected:
+0000: 2d32 3036 3335 3935 3833 3336 3862 3231 ->  -206359583368b21
+0010: 3938 6375 2978 0a4a 6e2d 3134 3938 3735 ->  98cu)x.Jn-149875
+0020: 3033 3231 7031 2623 790b 4839 6334 6236 ->  0321p1&#y.H9c4b6
+0030: 6338 3866 3265 3933 3735 3961 3137 3439 ->  c88f2e93759a1749
+0040: 3238 3839 3936 7c67 606c 4f5e 3e6b 4c7d ->  288996|g`lO^>kL}
+0050: 363d 3d71 3954 7756 403e 4c43 5e20 2442 ->  6==q9TwV@>LC^ $B
+0060: 2725 4738 0978 4832 4553 750a 794d 2609 ->  '%G8.xH2ESu.yM&.
+0070: 412e 5d7e 2e62 3350 6c35 4c3c 613a 2e09 ->  A.]~.b3Pl5L<a:..
+0080: 7576 656d 3166 0a2a 7d7d 6f30 6c70 7545 ->  uvem1f.*}}o0lpuE
+0090: 3d65 673f 5c56 712d 7a7d 2560 6f55 785f ->  =eg?\Vq-z}%`oUx_
+00a0: 7875 3937 4137 3745 3442 7c38 0011 1111 ->  xu97A77E4B|8....
+yours:
+0000: 2d32 3036 3335 3935 3833 3336 3862 3231 ->  -206359583368b21
+0010: 3938 6375 2978 0a4a 6e2d 3134 3938 3735 ->  98cu)x.Jn-149875
+0020: 3033 3231 7031 2623 790b 4866 6666 6666 ->  0321p1&#y.Hfffff
+0030: 6666 6639 6334 6236 6338 3866 6666 6666 ->  fff9c4b6c88fffff
+0040: 6666 6666 3265 3933 3735 3961 3137 3439 ->  ffff2e93759a1749
+0050: 3238 3839 3936 7c67 606c 4f5e 3e6b 4c7d ->  288996|g`lO^>kL}
+0060: 363d 3d71 3954 7756 403e 4c43 5e20 2442 ->  6==q9TwV@>LC^ $B
+0070: 2725 4738 0978 4832 4553 750a 794d 2609 ->  '%G8.xH2ESu.yM&.
+0080: 412e 5d7e 2e62 3350 6c35 4c3c 613a 2e09 ->  A.]~.b3Pl5L<a:..
+0090: 7576 656d 3166 0a2a 7d7d 6f30 6c70 7545 ->  uvem1f.*}}o0lpuE
+00a0: 3d65 673f 5c56 712d 7a7d 2560 6f55 785f ->  =eg?\Vq-z}%`oUx_
+00b0: 7875 3937 4137 3745 3442 7c38 00        ->  xu97A77E4B|8.
+
+Error in test 39: ft_printf("*7%u%cQet", -1999707213, 700039837): returned: 5, but expected: 16
+Error in test 39: ft_printf("*7%u%cQet", -1999707213, 700039837): different memory
+expected:
+0000: 2a37 3232 3935 3236 3030 3833 9d51 6574 ->  *72295260083.Qet
+0010: 0011                                    ->  ..
+yours:
+0000: 2a37 2d31 3939 3937 3037 3231 339d 5165 ->  *7-1999707213.Qe
+0010: 7400                                    ->  t.
+
+Error in test 40: ft_printf("8!\fgdd%iLh %%z.%p) M%dT 5K%dt-S\f&\rHi%uL|n4%d#jg!_", -1825696015, (void *)-5283374440762597017, -1647484732, -937886424, -690605845, -1967041358): returned: 35, but expected: 107
+Error in test 40: ft_printf("8!\fgdd%iLh %%z.%p) M%dT 5K%dt-S\f&\rHi%uL|n4%d#jg!_", -1825696015, (void *)-5283374440762597017, -1647484732, -937886424, -690605845, -1967041358): different memory
+expected:
+0000: 3821 0c67 6464 2d31 3832 3536 3936 3031 ->  8!.gdd-182569601
+0010: 354c 6820 257a 2e30 7862 3661 6461 6566 ->  5Lh %z.0xb6adaef
+0020: 3034 6166 3761 3136 3729 204d 2d31 3634 ->  04af7a167) M-164
+0030: 3734 3834 3733 3254 2035 4b2d 3933 3738 ->  7484732T 5K-9378
+0040: 3836 3432 3474 2d53 0c26 0d48 6933 3630 ->  86424t-S.&.Hi360
+0050: 3433 3631 3435 314c 7c6e 342d 3139 3637 ->  4361451L|n4-1967
+0060: 3034 3133 3538 236a 6721 5f00           ->  041358#jg!_.
+yours:
+0000: 3821 0c67 6464 2d31 3832 3536 3936 3031 ->  8!.gdd-182569601
+0010: 354c 6820 257a 2e30 7862 3661 6461 6566 ->  5Lh %z.0xb6adaef
+0020: 3034 6166 3761 3136 3729 204d 2d31 3634 ->  04af7a167) M-164
+0030: 3734 3834 3733 3254 2035 4b2d 3933 3738 ->  7484732T 5K-9378
+0040: 3836 3432 3474 2d53 0c26 0d48 692d 3639 ->  86424t-S.&.Hi-69
+0050: 3036 3035 3834 354c 7c6e 342d 3139 3637 ->  0605845L|n4-1967
+0060: 3034 3133 3538 236a 6721 5f00           ->  041358#jg!_.
+
+Error in test 41: ft_printf("pAp,&_akCG%iMOa!%p-}3"DI%iyXK%xfP>f%iNOW\wzD+!J%u\Dr#R@", -707494466, (void *)9125404502677357118, 807169809, 525210680, 1627558034, -574541010): returned: 43, but expected: 108
+Error in test 41: ft_printf("pAp,&_akCG%iMOa!%p-}3"DI%iyXK%xfP>f%iNOW\wzD+!J%u\Dr#R@", -707494466, (void *)9125404502677357118, 807169809, 525210680, 1627558034, -574541010): different memory
+expected:
+0000: 7041 702c 265f 616b 4347 2d37 3037 3439 ->  pAp,&_akCG-70749
+0010: 3434 3636 4d4f 6121 3078 3765 6133 6633 ->  4466MOa!0x7ea3f3
+0020: 3062 6635 6435 3832 3365 2d7d 3322 4449 ->  0bf5d5823e-}3"DI
+0030: 3830 3731 3639 3830 3979 584b 3166 3465 ->  807169809yXK1f4e
+0040: 3134 3338 6650 3e66 3136 3237 3535 3830 ->  1438fP>f16275580
+0050: 3334 4e4f 575c 777a 442b 214a 3337 3230 ->  34NOW\wzD+!J3720
+0060: 3432 3632 3836 5c44 7223 5240 00        ->  426286\Dr#R@.
+yours:
+0000: 7041 702c 265f 616b 4347 2d37 3037 3439 ->  pAp,&_akCG-70749
+0010: 3434 3636 4d4f 6121 3078 3765 6133 6633 ->  4466MOa!0x7ea3f3
+0020: 3062 6635 6435 3832 3365 2d7d 3322 4449 ->  0bf5d5823e-}3"DI
+0030: 3830 3731 3639 3830 3979 584b 3166 3465 ->  807169809yXK1f4e
+0040: 3134 3338 6650 3e66 3136 3237 3535 3830 ->  1438fP>f16275580
+0050: 3334 4e4f 575c 777a 442b 214a 2d35 3734 ->  34NOW\wzD+!J-574
+0060: 3534 3130 3130 5c44 7223 5240 00        ->  541010\Dr#R@.
+
+Error in test 42: ft_printf("xjd4[%sHmS%XII%pPm#hcC%XdW|%i%d$%c6qviaPH^%X9vsT76;7%dH4uEt\t\v\nS%p>hdtwGJ<", "RsBl8sTq QnC6", -1771764561, (void *)289218004909909788, 752725174, -558298036, -1391199717, -223395989, 649541438, -31199684, (void *)-9188408147092537633): returned: 53, but expected: 156
+Error in test 43: ft_printf("7&\/\r\fc(?%xp|)Y#%d1$>*NN5\vT%xk}(%XE%xJi ';\v%X>%x.L2t)~-p%X()ME_'-6\tM%X>= %x#`:_", 2044869094, 1034930999, 1790146581, 1158147075, 1847831455, -1850303793, 794911238, -552866687, 1539464640, -2091190465): returned: 59, but expected: 141
+Error in test 43: ft_printf("7&\/\r\fc(?%xp|)Y#%d1$>*NN5\vT%xk}(%XE%xJi ';\v%X>%x.L2t)~-p%X()ME_'-6\tM%X>= %x#`:_", 2044869094, 1034930999, 1790146581, 1158147075, 1847831455, -1850303793, 794911238, -552866687, 1539464640, -2091190465): different memory
+expected:
+0000: 3726 5c2f 0d0c 6328 3f37 3965 3233 3965 ->  7&\/..c(?79e239e
+0010: 3670 7c29 5923 3130 3334 3933 3039 3939 ->  6p|)Y#1034930999
+0020: 3124 3e2a 4e4e 350b 5436 6162 3337 3831 ->  1$>*NN5.T6ab3781
+0030: 356b 7d28 3435 3037 4543 3033 4536 6532 ->  5k}(4507EC03E6e2
+0040: 3361 6239 664a 6920 273b 0b39 3142 3639 ->  3ab9fJi ';.91B69
+0050: 4143 463e 3266 3631 3632 3036 2e4c 3274 ->  ACF>2f616206.L2t
+0060: 297e 2d70 4446 3042 4543 3831 2829 4d45 ->  )~-pDF0BEC81()ME
+0070: 5f27 2d36 094d 3542 4332 3544 4330 3e3d ->  _'-6.M5BC25DC0>=
+0080: 2038 3335 6166 3733 6623 603a 5f00 1111 ->   835af73f#`:_...
+yours:
+0000: 3726 5c2f 0d0c 6328 3f37 3965 3233 3965 ->  7&\/..c(?79e239e
+0010: 3670 7c29 5923 3130 3334 3933 3039 3939 ->  6p|)Y#1034930999
+0020: 3124 3e2a 4e4e 350b 5436 6162 3337 3831 ->  1$>*NN5.T6ab3781
+0030: 356b 7d28 3435 3037 4543 3033 4536 6532 ->  5k}(4507EC03E6e2
+0040: 3361 6239 664a 6920 273b 0b39 3142 3639 ->  3ab9fJi ';.91B69
+0050: 4143 463e 3266 3631 3632 3036 2e4c 3274 ->  ACF>2f616206.L2t
+0060: 297e 2d70 4446 3042 4543 3831 2829 4d45 ->  )~-pDF0BEC81()ME
+0070: 5f27 2d36 094d 3542 4332 3544 4330 3e3d ->  _'-6.M5BC25DC0>=
+0080: 2066 6666 6666 6666 6638 3335 6166 3733 ->   ffffffff835af73
+0090: 6623 603a 5f00                          ->  f#`:_.
+
+Error in test 44: ft_printf("D/%%f+A2oh%uP]p${}T%%?s)X%%Cr$yKik%crTV|%x@%u%p_%xalFHtKf!", 105103271, 1872224407, 451957576, -65411102, (void *)4236153467394467646, 67359087): returned: 40, but expected: 96
+Error in test 44: ft_printf("D/%%f+A2oh%uP]p${}T%%?s)X%%Cr$yKik%crTV|%x@%u%p_%xalFHtKf!", 105103271, 1872224407, 451957576, -65411102, (void *)4236153467394467646, 67359087): different memory
+expected:
+0000: 442f 2566 2b41 326f 6831 3035 3130 3332 ->  D/%f+A2oh1051032
+0010: 3731 505d 7024 7b7d 5425 3f73 2958 2543 ->  71P]p${}T%?s)X%C
+0020: 7224 794b 696b 9772 5456 7c31 6166 3035 ->  r$yKik.rTV|1af05
+0030: 3334 3840 3432 3239 3535 3631 3934 3078 ->  348@42295561940x
+0040: 3361 6339 6437 3232 3665 3136 3237 3365 ->  3ac9d7226e16273e
+0050: 5f34 3033 6431 3666 616c 4648 744b 6621 ->  _403d16falFHtKf!
+0060: 00                                      ->  .
+yours:
+0000: 442f 2566 2b41 326f 6831 3035 3130 3332 ->  D/%f+A2oh1051032
+0010: 3731 505d 7024 7b7d 5425 3f73 2958 2543 ->  71P]p${}T%?s)X%C
+0020: 7224 794b 696b 9772 5456 7c31 6166 3035 ->  r$yKik.rTV|1af05
+0030: 3334 3840 2d36 3534 3131 3130 3230 7833 ->  348@-654111020x3
+0040: 6163 3964 3732 3236 6531 3632 3733 655f ->  ac9d7226e16273e_
+0050: 3430 3364 3136 6661 6c46 4874 4b66 2100 ->  403d16falFHtKf!.
+
+Error in test 45: ft_printf("sXw\rwv[%pFu%sbTe /n!Ba%d@%d7WA\f%%kc>]"i%cmpm\tzv%cfJ@u;%XHg8`AA08 n%dN\v"\nU2c%pFSQYFgYC", (void *)-3273812010569867251, "70_vBGa2\fAc\\\t\fX5~\rZ , $Bmdc\\GWPlDD=&1ciM =BZ\f_ Q%\ro>MnS)/{Xc\rfV=qWs1\vHO%MiR\"?6kl;\f4'%4", -1739825685, -481928599, 1429587814, 694189140, 234309107, -1612821465, (void *)-2461455211252347054): returned: 65, but expected: 229
+Error in test 46: ft_printf("}J\n8\r%is]4#3]''o%X.>f, ;hnZ%Xd<1?\f%ilx.eb5%i1G0BFp%p/iUu%X", 1253176143, 528119639, 1168933323, -265919670, -702899786, (void *)-4001601645896807242, -688219536): returned: 44, but expected: 116
+Error in test 47: ft_printf("\n%u*X-r{cy]pB%s-1m<g", 788323015, "DG{]k"): returned: 16, but expected: 30
+Error in test 48: ft_printf("X8%%)%u2O\r2%sgXW\fi$F+t%xDE%i>N\v\v68a%pXIh.|aw", -647776626, "qQ\f|?S<S_#p6h>{t a^T2FyyuFKHOv6oT8+$IM?~_XnQ\nL", -2035751368, 1200998658, (void *)6537228132992498922): returned: 32, but expected: 125
+Error in test 48: ft_printf("X8%%)%u2O\r2%sgXW\fi$F+t%xDE%i>N\v\v68a%pXIh.|aw", -647776626, "qQ\f|?S<S_#p6h>{t a^T2FyyuFKHOv6oT8+$IM?~_XnQ\nL", -2035751368, 1200998658, (void *)6537228132992498922): different memory
+expected:
+0000: 5838 2529 3336 3437 3139 3036 3730 324f ->  X8%)36471906702O
+0010: 0d32 7151 0c7c 3f53 3c53 5f23 7036 683e ->  .2qQ.|?S<S_#p6h>
+0020: 7b74 2061 5e54 3246 7979 7546 4b48 4f76 ->  {t a^T2FyyuFKHOv
+0030: 366f 5438 2b24 494d 3f7e 5f58 6e51 0a4c ->  6oT8+$IM?~_XnQ.L
+0040: 6758 570c 6924 462b 7438 3661 3865 3633 ->  gXW.i$F+t86a8e63
+0050: 3844 4531 3230 3039 3938 3635 383e 4e0b ->  8DE1200998658>N.
+0060: 0b36 3861 3078 3561 6238 6536 3539 6561 ->  .68a0x5ab8e659ea
+0070: 6235 3363 6561 5849 682e 7c61 7700 1111 ->  b53ceaXIh.|aw...
+yours:
+0000: 5838 2529 2d36 3437 3737 3636 3236 324f ->  X8%)-6477766262O
+0010: 0d32 7151 0c7c 3f53 3c53 5f23 7036 683e ->  .2qQ.|?S<S_#p6h>
+0020: 7b74 2061 5e54 3246 7979 7546 4b48 4f76 ->  {t a^T2FyyuFKHOv
+0030: 366f 5438 2b24 494d 3f7e 5f58 6e51 0a4c ->  6oT8+$IM?~_XnQ.L
+0040: 6758 570c 6924 462b 7466 6666 6666 6666 ->  gXW.i$F+tfffffff
+0050: 6638 3661 3865 3633 3844 4531 3230 3039 ->  f86a8e638DE12009
+0060: 3938 3635 383e 4e0b 0b36 3861 3078 3561 ->  98658>N..68a0x5a
+0070: 6238 6536 3539 6561 6235 3363 6561 5849 ->  b8e659eab53ceaXI
+0080: 682e 7c61 7700                          ->  h.|aw.
+
+Error in test 49: ft_printf("%u*%c[TcP%s+%i-%uqgW!\vlRz9%xLuBR b%cS=dE0%iS%%Ql$IiL", 198942237, 973194877, "[\f.uY", -1306049893, -660924754, 1515965447, 1345635626, -2093576304): returned: 34, but expected: 91
+Error in test 49: ft_printf("%u*%c[TcP%s+%i-%uqgW!\vlRz9%xLuBR b%cS=dE0%iS%%Ql$IiL", 198942237, 973194877, "[\f.uY", -1306049893, -660924754, 1515965447, 1345635626, -2093576304): different memory
+expected:
+0000: 3139 3839 3432 3233 372a 7d5b 5463 505b ->  198942237*}[TcP[
+0010: 0c2e 7559 2b2d 3133 3036 3034 3938 3933 ->  ..uY+-1306049893
+0020: 2d33 3633 3430 3432 3534 3271 6757 210b ->  -3634042542qgW!.
+0030: 6c52 7a39 3561 3562 6363 3037 4c75 4252 ->  lRz95a5bcc07LuBR
+0040: 2062 2a53 3d64 4530 2d32 3039 3335 3736 ->   b*S=dE0-2093576
+0050: 3330 3453 2551 6c24 4969 4c00           ->  304S%Ql$IiL.
+yours:
+0000: 3139 3839 3432 3233 372a 7d5b 5463 505b ->  198942237*}[TcP[
+0010: 0c2e 7559 2b2d 3133 3036 3034 3938 3933 ->  ..uY+-1306049893
+0020: 2d2d 3636 3039 3234 3735 3471 6757 210b ->  --660924754qgW!.
+0030: 6c52 7a39 3561 3562 6363 3037 4c75 4252 ->  lRz95a5bcc07LuBR
+0040: 2062 2a53 3d64 4530 2d32 3039 3335 3736 ->   b*S=dE0-2093576
+0050: 3330 3453 2551 6c24 4969 4c00           ->  304S%Ql$IiL.
+
+Error in test 50: ft_printf("Zv^yY6v6%%onYr/\r!#%peHJEQwG]%sZ\Uw$%x%x/gzM@a9vB", (void *)-8181831437202416207, "0J~Q?,v={)Y5pS_-%*fbmI3XW2)[.2EK^tK(\fXhcQ>4-\rm_Lpa\vx7Dwh*F3-~\t.A", -1635783605, -1019676873): returned: 38, but expected: 137
+Error in test 50: ft_printf("Zv^yY6v6%%onYr/\r!#%peHJEQwG]%sZ\Uw$%x%x/gzM@a9vB", (void *)-8181831437202416207, "0J~Q?,v={)Y5pS_-%*fbmI3XW2)[.2EK^tK(\fXhcQ>4-\rm_Lpa\vx7Dwh*F3-~\t.A", -1635783605, -1019676873): different memory
+expected:
+0000: 5a76 5e79 5936 7636 256f 6e59 722f 0d21 ->  Zv^yY6v6%onYr/.!
+0010: 2330 7838 6537 3434 6261 3833 3536 6431 ->  #0x8e744ba8356d1
+0020: 6462 3165 484a 4551 7747 5d30 4a7e 513f ->  db1eHJEQwG]0J~Q?
+0030: 2c76 3d7b 2959 3570 535f 2d25 2a66 626d ->  ,v={)Y5pS_-%*fbm
+0040: 4933 5857 3229 5b2e 3245 4b5e 744b 280c ->  I3XW2)[.2EK^tK(.
+0050: 5868 6351 3e34 2d0d 6d5f 4c70 610b 7837 ->  XhcQ>4-.m_Lpa.x7
+0060: 4477 682a 4633 2d7e 092e 415a 5c55 7724 ->  Dwh*F3-~..AZ\Uw$
+0070: 3965 3766 6563 3462 6333 3338 6637 3337 ->  9e7fec4bc338f737
+0080: 2f67 7a4d 4061 3976 4200 1111 1111 1111 ->  /gzM@a9vB.......
+yours:
+0000: 5a76 5e79 5936 7636 256f 6e59 722f 0d21 ->  Zv^yY6v6%onYr/.!
+0010: 2330 7838 6537 3434 6261 3833 3536 6431 ->  #0x8e744ba8356d1
+0020: 6462 3165 484a 4551 7747 5d30 4a7e 513f ->  db1eHJEQwG]0J~Q?
+0030: 2c76 3d7b 2959 3570 535f 2d25 2a66 626d ->  ,v={)Y5pS_-%*fbm
+0040: 4933 5857 3229 5b2e 3245 4b5e 744b 280c ->  I3XW2)[.2EK^tK(.
+0050: 5868 6351 3e34 2d0d 6d5f 4c70 610b 7837 ->  XhcQ>4-.m_Lpa.x7
+0060: 4477 682a 4633 2d7e 092e 415a 5c55 7724 ->  Dwh*F3-~..AZ\Uw$
+0070: 6666 6666 6666 6666 3965 3766 6563 3462 ->  ffffffff9e7fec4b
+0080: 6666 6666 6666 6666 6333 3338 6637 3337 ->  ffffffffc338f737
+0090: 2f67 7a4d 4061 3976 4200                ->  /gzM@a9vB.
+
+Error in test 51: ft_printf("|jr%x}X'"g]R%xm}Q%c!%XVVF", 1979372068, -1856233895, -1392403448, -493424421): returned: 17, but expected: 42
+Error in test 51: ft_printf("|jr%x}X'"g]R%xm}Q%c!%XVVF", 1979372068, -1856233895, -1392403448, -493424421): different memory
+expected:
+0000: 7c6a 7237 3566 6164 3232 347d 5827 2267 ->  |jr75fad224}X'"g
+0010: 5d52 3931 3563 3165 3539 6d7d 5108 2145 ->  ]R915c1e59m}Q.!E
+0020: 3239 3646 3044 4256 5646 0011 1111 1111 ->  296F0DBVVF......
+yours:
+0000: 7c6a 7237 3566 6164 3232 347d 5827 2267 ->  |jr75fad224}X'"g
+0010: 5d52 6666 6666 6666 6666 3931 3563 3165 ->  ]Rffffffff915c1e
+0020: 3539 6d7d 5108 2145 3239 3646 3044 4256 ->  59m}Q.!E296F0DBV
+0030: 5646 00                                 ->  VF.
+
+Error in test 52: ft_printf("%x6\r.%dVsT-'T3[%u>gD$n'%s%X !%pQ1B\v\vhzK%iTZ f%x8n| fK_Vc%p#RPf3f%i(Q/ g", -1344999085, 1954561813, 1338700492, "`HgF\"/\\p\t\\:TT\np4\"i^hIMq0\tNgg(}t/)\\8*)+A0H5q@", 1389465941, (void *)4719506673141413330, 132490763, -358458890, (void *)7496248278596085800, -1600783638): returned: 51, but expected: 195
+Error in test 52: ft_printf("%x6\r.%dVsT-'T3[%u>gD$n'%s%X !%pQ1B\v\vhzK%iTZ f%x8n| fK_Vc%p#RPf3f%i(Q/ g", -1344999085, 1954561813, 1338700492, "`HgF\"/\\p\t\\:TT\np4\"i^hIMq0\tNgg(}t/)\\8*)+A0H5q@", 1389465941, (void *)4719506673141413330, 132490763, -358458890, (void *)7496248278596085800, -1600783638): different memory
+expected:
+0000: 6166 6434 6631 3533 360d 2e31 3935 3435 ->  afd4f1536..19545
+0010: 3631 3831 3356 7354 2d27 5433 5b31 3333 ->  61813VsT-'T3[133
+0020: 3837 3030 3439 323e 6744 246e 2760 4867 ->  8700492>gD$n'`Hg
+0030: 4622 2f5c 7009 5c3a 5454 0a70 3422 695e ->  F"/\p.\:TT.p4"i^
+0040: 6849 4d71 3009 4e67 6728 7d74 2f29 5c38 ->  hIMq0.Ngg(}t/)\8
+0050: 2a29 2b41 3048 3571 4035 3244 3139 3135 ->  *)+A0H5q@52D1915
+0060: 3520 2130 7834 3137 6630 6535 3036 6661 ->  5 !0x417f0e506fa
+0070: 6466 3564 3251 3142 0b0b 687a 4b31 3332 ->  df5d2Q1B..hzK132
+0080: 3439 3037 3633 545a 2066 6561 6132 3539 ->  490763TZ feaa259
+0090: 6636 386e 7c20 664b 5f56 6330 7836 3830 ->  f68n| fK_Vc0x680
+00a0: 3830 3631 3762 3164 6136 3832 3823 5250 ->  80617b1da6828#RP
+00b0: 6633 662d 3136 3030 3738 3336 3338 2851 ->  f3f-1600783638(Q
+00c0: 2f20 6700 1111 1111 1111 1111 1111 1111 ->  / g.............
+yours:
+0000: 6666 6666 6666 6666 6166 6434 6631 3533 ->  ffffffffafd4f153
+0010: 360d 2e31 3935 3435 3631 3831 3356 7354 ->  6..1954561813VsT
+0020: 2d27 5433 5b31 3333 3837 3030 3439 323e ->  -'T3[1338700492>
+0030: 6744 246e 2760 4867 4622 2f5c 7009 5c3a ->  gD$n'`HgF"/\p.\:
+0040: 5454 0a70 3422 695e 6849 4d71 3009 4e67 ->  TT.p4"i^hIMq0.Ng
+0050: 6728 7d74 2f29 5c38 2a29 2b41 3048 3571 ->  g(}t/)\8*)+A0H5q
+0060: 4035 3244 3139 3135 3520 2130 7834 3137 ->  @52D19155 !0x417
+0070: 6630 6535 3036 6661 6466 3564 3251 3142 ->  f0e506fadf5d2Q1B
+0080: 0b0b 687a 4b31 3332 3439 3037 3633 545a ->  ..hzK132490763TZ
+0090: 2066 6666 6666 6666 6666 6561 6132 3539 ->   fffffffffeaa259
+00a0: 6636 386e 7c20 664b 5f56 6330 7836 3830 ->  f68n| fK_Vc0x680
+00b0: 3830 3631 3762 3164 6136 3832 3823 5250 ->  80617b1da6828#RP
+00c0: 6633 662d 3136 3030 3738 3336 3338 2851 ->  f3f-1600783638(Q
+00d0: 2f20 6700                               ->  / g.
+
+Error in test 53: ft_printf("b&pz%sO=Q,gd%xWS%cz4WpH%X4r)&7c1%%}*<\r%XX2$oY<nh|$", "yq'^G~'}\fpawQIIcr]: #X4]SxT_3Q[}!IV#GCc\\iq}b@Nf'5n?Uq/\r;ewH3@HrR]{2]Ef+\"lV:x%n", -2144748733, -546369551, -328089020, -576528129): returned: 38, but expected: 142
+Error in test 53: ft_printf("b&pz%sO=Q,gd%xWS%cz4WpH%X4r)&7c1%%}*<\r%XX2$oY<nh|$", "yq'^G~'}\fpawQIIcr]: #X4]SxT_3Q[}!IV#GCc\\iq}b@Nf'5n?Uq/\r;ewH3@HrR]{2]Ef+\"lV:x%n", -2144748733, -546369551, -328089020, -576528129): different memory
+expected:
+0000: 6226 707a 7971 275e 477e 277d 0c70 6177 ->  b&pzyq'^G~'}.paw
+0010: 5149 4963 725d 3a20 2358 345d 5378 545f ->  QIIcr]: #X4]SxT_
+0020: 3351 5b7d 2149 5623 4743 635c 6971 7d62 ->  3Q[}!IV#GCc\iq}b
+0030: 404e 6627 356e 3f55 712f 0d3b 6577 4833 ->  @Nf'5n?Uq/.;ewH3
+0040: 4048 7252 5d7b 325d 4566 2b22 6c56 3a78 ->  @HrR]{2]Ef+"lV:x
+0050: 256e 4f3d 512c 6764 3830 3239 6262 3433 ->  %nO=Q,gd8029bb43
+0060: 5753 f17a 3457 7048 4543 3731 4332 3434 ->  WS.z4WpHEC71C244
+0070: 3472 2926 3763 3125 7d2a 3c0d 4444 4132 ->  4r)&7c1%}*<.DDA2
+0080: 4530 4646 5832 246f 593c 6e68 7c24 0011 ->  E0FFX2$oY<nh|$..
+yours:
+0000: 6226 707a 7971 275e 477e 277d 0c70 6177 ->  b&pzyq'^G~'}.paw
+0010: 5149 4963 725d 3a20 2358 345d 5378 545f ->  QIIcr]: #X4]SxT_
+0020: 3351 5b7d 2149 5623 4743 635c 6971 7d62 ->  3Q[}!IV#GCc\iq}b
+0030: 404e 6627 356e 3f55 712f 0d3b 6577 4833 ->  @Nf'5n?Uq/.;ewH3
+0040: 4048 7252 5d7b 325d 4566 2b22 6c56 3a78 ->  @HrR]{2]Ef+"lV:x
+0050: 256e 4f3d 512c 6764 6666 6666 6666 6666 ->  %nO=Q,gdffffffff
+0060: 3830 3239 6262 3433 5753 f17a 3457 7048 ->  8029bb43WS.z4WpH
+0070: 4543 3731 4332 3434 3472 2926 3763 3125 ->  EC71C2444r)&7c1%
+0080: 7d2a 3c0d 4444 4132 4530 4646 5832 246f ->  }*<.DDA2E0FFX2$o
+0090: 593c 6e68 7c24 00                       ->  Y<nh|$.
+
+Error in test 54: ft_printf("u!&]G:W$%XhXzeO?u%p%iq%c"S%dcOgRO3,n0%d\Kz*zI)%%%XU|'u%pRYXCiF", -1217671255, (void *)-3090918497463117210, -1782046782, -1940899959, -438548072, 434528672, 1935693469, (void *)3317543698616957027): returned: 44, but expected: 128
+Error in test 55: ft_printf("a)@\rI%x3)si1%x;WP%xEuvc"\vw%sgUtx", 1055326886, 811863647, -758831564, "e[H)g8 8PEw8\"6\ns/lF\v|}Ca(6P-Tp)K.iA3]&\\ \"ZPQh%5-$*\t"): returned: 24, but expected: 99
+Error in test 55: ft_printf("a)@\rI%x3)si1%x;WP%xEuvc"\vw%sgUtx", 1055326886, 811863647, -758831564, "e[H)g8 8PEw8\"6\ns/lF\v|}Ca(6P-Tp)K.iA3]&\\ \"ZPQh%5-$*\t"): different memory
+expected:
+0000: 6129 400d 4933 6565 3730 3261 3633 2973 ->  a)@.I3ee702a63)s
+0010: 6931 3330 3634 3065 3566 3b57 5064 3263 ->  i130640e5f;WPd2c
+0020: 3532 3633 3445 7576 6322 0b77 655b 4829 ->  52634Euvc".we[H)
+0030: 6738 2038 5045 7738 2236 0a73 2f6c 460b ->  g8 8PEw8"6.s/lF.
+0040: 7c7d 4361 2836 502d 5470 294b 2e69 4133 ->  |}Ca(6P-Tp)K.iA3
+0050: 5d26 5c20 225a 5051 6825 352d 242a 0967 ->  ]&\ "ZPQh%5-$*.g
+0060: 5574 7800 1111 1111 1111 1111           ->  Utx.........
+yours:
+0000: 6129 400d 4933 6565 3730 3261 3633 2973 ->  a)@.I3ee702a63)s
+0010: 6931 3330 3634 3065 3566 3b57 5066 6666 ->  i130640e5f;WPfff
+0020: 6666 6666 6664 3263 3532 3633 3445 7576 ->  fffffd2c52634Euv
+0030: 6322 0b77 655b 4829 6738 2038 5045 7738 ->  c".we[H)g8 8PEw8
+0040: 2236 0a73 2f6c 460b 7c7d 4361 2836 502d ->  "6.s/lF.|}Ca(6P-
+0050: 5470 294b 2e69 4133 5d26 5c20 225a 5051 ->  Tp)K.iA3]&\ "ZPQ
+0060: 6825 352d 242a 0967 5574 7800           ->  h%5-$*.gUtx.
+
+Error in test 56: ft_printf("Il6;,=%u:Oc6<%s|\v(to%sT"", 583707529, "RB$n$jh_Dq8e}0~+phJwhE)aH}8$CA94oczPnVauQkj&wc\f+ND7SJXm", "Xw}?[(+;~eQcO^N.<g@f|\\(.1K_s#NLv:X~eoy%X"): returned: 18, but expected: 122
+Error in test 57: ft_printf("_G\rC4%sZP\t`z6%s.1z\n!Qq%dg^R'Q!E#%caf_%cF3j%sKJJ#~\f~@A%%"Mf:W#", "r.#i5)9QYmA,n2po&g5T5<}o#gqjF1!Fcc", "0=EXGV:51IyC^:nmk#\r9]^4$", 895767771, -2125843988, -715463942, "HQF\vwFOd,(mG}Uh{}v=P9xI-c]dt]_*=|Hbec$&+C)>@d':"): returned: 47, but expected: 164
+Error in test 58: ft_printf("I*$%d7":z |1[=i%XZk|%dG'?%c&-V  j%s{qEZ%i}%d``#IW\P%iw%pJ}uAh:1%uu", -390114281, -1520674629, 353318484, 702682391, "Zb,F2RpQq#*\f:F_p@1\\)Lw", 1943379334, 1767948891, 2039455593, (void *)-2556532083591094135, -830488062): returned: 46, but expected: 154
+Error in test 58: ft_printf("I*$%d7":z |1[=i%XZk|%dG'?%c&-V  j%s{qEZ%i}%d``#IW\P%iw%pJ}uAh:1%uu", -390114281, -1520674629, 353318484, 702682391, "Zb,F2RpQq#*\f:F_p@1\\)Lw", 1943379334, 1767948891, 2039455593, (void *)-2556532083591094135, -830488062): different memory
+expected:
+0000: 492a 242d 3339 3031 3134 3238 3137 223a ->  I*$-3901142817":
+0010: 7a20 7c31 5b3d 6941 3535 4335 3842 425a ->  z |1[=iA55C58BBZ
+0020: 6b7c 3335 3333 3138 3438 3447 273f 1726 ->  k|353318484G'?.&
+0030: 2d56 2020 6a5a 622c 4632 5270 5171 232a ->  -V  jZb,F2RpQq#*
+0040: 0c3a 465f 7040 315c 294c 777b 7145 5a31 ->  .:F_p@1\)Lw{qEZ1
+0050: 3934 3333 3739 3333 347d 3137 3637 3934 ->  943379334}176794
+0060: 3838 3931 6060 2349 575c 5032 3033 3934 ->  8891``#IW\P20394
+0070: 3535 3539 3377 3078 6463 3835 3566 3964 ->  55593w0xdc855f9d
+0080: 3734 6139 6530 3839 4a7d 7541 683a 3133 ->  74a9e089J}uAh:13
+0090: 3436 3434 3739 3233 3475 00             ->  464479234u.
+yours:
+0000: 492a 242d 3339 3031 3134 3238 3137 223a ->  I*$-3901142817":
+0010: 7a20 7c31 5b3d 6941 3535 4335 3842 425a ->  z |1[=iA55C58BBZ
+0020: 6b7c 3335 3333 3138 3438 3447 273f 1726 ->  k|353318484G'?.&
+0030: 2d56 2020 6a5a 622c 4632 5270 5171 232a ->  -V  jZb,F2RpQq#*
+0040: 0c3a 465f 7040 315c 294c 777b 7145 5a31 ->  .:F_p@1\)Lw{qEZ1
+0050: 3934 3333 3739 3333 347d 3137 3637 3934 ->  943379334}176794
+0060: 3838 3931 6060 2349 575c 5032 3033 3934 ->  8891``#IW\P20394
+0070: 3535 3539 3377 3078 6463 3835 3566 3964 ->  55593w0xdc855f9d
+0080: 3734 6139 6530 3839 4a7d 7541 683a 312d ->  74a9e089J}uAh:1-
+0090: 3833 3034 3838 3036 3275 00             ->  830488062u.
+
+Error in test 59: ft_printf("E"V\r69:B%d#%uh@vAwmjQ=%xx*(>b5F4b %s42"$2h%cDQuc\r$P%d+u%dP2d:H|eo@%X$"%Xj?:^0H!vm", 1389262545, -981983801, -155633426, "\\+mx~B=\\-],<N\\\\6#8&'l'_d*P5z^:KS.o{,F \"``|", 1733053117, -1874455104, -1976394596, 696808588, -643611365): returned: 63, but expected: 172
+Error in test 59: ft_printf("E"V\r69:B%d#%uh@vAwmjQ=%xx*(>b5F4b %s42"$2h%cDQuc\r$P%d+u%dP2d:H|eo@%X$"%Xj?:^0H!vm", 1389262545, -981983801, -155633426, "\\+mx~B=\\-],<N\\\\6#8&'l'_d*P5z^:KS.o{,F \"``|", 1733053117, -1874455104, -1976394596, 696808588, -643611365): different memory
+expected:
+0000: 4522 560d 3639 3a42 3133 3839 3236 3235 ->  E"V.69:B13892625
+0010: 3435 2333 3331 3239 3833 3439 3568 4076 ->  45#3312983495h@v
+0020: 4177 6d6a 513d 6636 6239 3338 6565 782a ->  AwmjQ=f6b938eex*
+0030: 283e 6235 4634 6220 5c2b 6d78 7e42 3d5c ->  (>b5F4b \+mx~B=\
+0040: 2d5d 2c3c 4e5c 5c36 2338 2627 6c27 5f64 ->  -],<N\\6#8&'l'_d
+0050: 2a50 357a 5e3a 4b53 2e6f 7b2c 4620 2260 ->  *P5z^:KS.o{,F "`
+0060: 607c 3432 2224 3268 bd44 5175 630d 2450 ->  `|42"$2h.DQuc.$P
+0070: 2d31 3837 3434 3535 3130 342b 752d 3139 ->  -1874455104+u-19
+0080: 3736 3339 3435 3936 5032 643a 487c 656f ->  76394596P2d:H|eo
+0090: 4032 3938 3837 3438 4324 2244 3941 3334 ->  @2988748C$"D9A34
+00a0: 3531 426a 3f3a 5e30 4821 766d 0011 1111 ->  51Bj?:^0H!vm....
+yours:
+0000: 4522 560d 3639 3a42 3133 3839 3236 3235 ->  E"V.69:B13892625
+0010: 3435 232d 3938 3139 3833 3830 3168 4076 ->  45#-981983801h@v
+0020: 4177 6d6a 513d 6666 6666 6666 6666 6636 ->  AwmjQ=fffffffff6
+0030: 6239 3338 6565 782a 283e 6235 4634 6220 ->  b938eex*(>b5F4b 
+0040: 5c2b 6d78 7e42 3d5c 2d5d 2c3c 4e5c 5c36 ->  \+mx~B=\-],<N\\6
+0050: 2338 2627 6c27 5f64 2a50 357a 5e3a 4b53 ->  #8&'l'_d*P5z^:KS
+0060: 2e6f 7b2c 4620 2260 607c 3432 2224 3268 ->  .o{,F "``|42"$2h
+0070: bd44 5175 630d 2450 2d31 3837 3434 3535 ->  .DQuc.$P-1874455
+0080: 3130 342b 752d 3139 3736 3339 3435 3936 ->  104+u-1976394596
+0090: 5032 643a 487c 656f 4032 3938 3837 3438 ->  P2d:H|eo@2988748
+00a0: 4324 2244 3941 3334 3531 426a 3f3a 5e30 ->  C$"D9A3451Bj?:^0
+00b0: 4821 766d 00                            ->  H!vm.
+
+Error in test 60: ft_printf("{}E)N%uXjsH%xEgZ\v=nQ%s5DO", 350191661, -1858921493, "6Ld~sTYA\vz3-e{W$t2O1b#AYXeJoQ?7gZ#RL}2`AqH79((;A}T}:gjRtf1TDv&A\vysp"): returned: 19, but expected: 103
+Error in test 60: ft_printf("{}E)N%uXjsH%xEgZ\v=nQ%s5DO", 350191661, -1858921493, "6Ld~sTYA\vz3-e{W$t2O1b#AYXeJoQ?7gZ#RL}2`AqH79((;A}T}:gjRtf1TDv&A\vysp"): different memory
+expected:
+0000: 7b7d 4529 4e33 3530 3139 3136 3631 586a ->  {}E)N350191661Xj
+0010: 7348 3931 3333 3162 6562 4567 5a0b 3d6e ->  sH91331bebEgZ.=n
+0020: 5136 4c64 7e73 5459 410b 7a33 2d65 7b57 ->  Q6Ld~sTYA.z3-e{W
+0030: 2474 324f 3162 2341 5958 654a 6f51 3f37 ->  $t2O1b#AYXeJoQ?7
+0040: 675a 2352 4c7d 3260 4171 4837 3928 283b ->  gZ#RL}2`AqH79((;
+0050: 417d 547d 3a67 6a52 7466 3154 4476 2641 ->  A}T}:gjRtf1TDv&A
+0060: 0b79 7370 3544 4f00 1111 1111 1111 1111 ->  .ysp5DO.........
+yours:
+0000: 7b7d 4529 4e33 3530 3139 3136 3631 586a ->  {}E)N350191661Xj
+0010: 7348 6666 6666 6666 6666 3931 3333 3162 ->  sHffffffff91331b
+0020: 6562 4567 5a0b 3d6e 5136 4c64 7e73 5459 ->  ebEgZ.=nQ6Ld~sTY
+0030: 410b 7a33 2d65 7b57 2474 324f 3162 2341 ->  A.z3-e{W$t2O1b#A
+0040: 5958 654a 6f51 3f37 675a 2352 4c7d 3260 ->  YXeJoQ?7gZ#RL}2`
+0050: 4171 4837 3928 283b 417d 547d 3a67 6a52 ->  AqH79((;A}T}:gjR
+0060: 7466 3154 4476 2641 0b79 7370 3544 4f00 ->  tf1TDv&A.ysp5DO.
+
+Error in test 61: ft_printf("U/w^6lQ%uGH=KhMJ%uyvRx\n&s\t%psJWH^%pB\n%%89D$ -KM%xvGzdl%%}u2uruTZ%%\f\fy\ne>~.sK%uLP?OXYR3)%i:]V;", 2071754685, 1916602712, (void *)-5701067117297083174, (void *)-6522048194229564747, -132450901, 1224279073, -1467908104): returned: 73, but expected: 161
+Error in test 61: ft_printf("U/w^6lQ%uGH=KhMJ%uyvRx\n&s\t%psJWH^%pB\n%%89D$ -KM%xvGzdl%%}u2uruTZ%%\f\fy\ne>~.sK%uLP?OXYR3)%i:]V;", 2071754685, 1916602712, (void *)-5701067117297083174, (void *)-6522048194229564747, -132450901, 1224279073, -1467908104): different memory
+expected:
+0000: 552f 775e 366c 5132 3037 3137 3534 3638 ->  U/w^6lQ207175468
+0010: 3547 483d 4b68 4d4a 3139 3136 3630 3237 ->  5GH=KhMJ19166027
+0020: 3132 7976 5278 0a26 7309 3078 6230 6531 ->  12yvRx.&s.0xb0e1
+0030: 6264 6139 3930 6438 6463 6461 734a 5748 ->  bda990d8dcdasJWH
+0040: 5e30 7861 3537 6430 3762 3866 6566 3830 ->  ^0xa57d07b8fef80
+0050: 6162 3542 0a25 3839 4424 202d 4b4d 6638 ->  ab5B.%89D$ -KMf8
+0060: 3161 6635 6162 7647 7a64 6c25 7d75 3275 ->  1af5abvGzdl%}u2u
+0070: 7275 545a 250c 0c79 0a65 3e7e 2e73 4b31 ->  ruTZ%..y.e>~.sK1
+0080: 3232 3432 3739 3037 334c 503f 4f58 5952 ->  224279073LP?OXYR
+0090: 3329 2d31 3436 3739 3038 3130 343a 5d56 ->  3)-1467908104:]V
+00a0: 3b00 1111 1111 1111 1111                ->  ;.........
+yours:
+0000: 552f 775e 366c 5132 3037 3137 3534 3638 ->  U/w^6lQ207175468
+0010: 3547 483d 4b68 4d4a 3139 3136 3630 3237 ->  5GH=KhMJ19166027
+0020: 3132 7976 5278 0a26 7309 3078 6230 6531 ->  12yvRx.&s.0xb0e1
+0030: 6264 6139 3930 6438 6463 6461 734a 5748 ->  bda990d8dcdasJWH
+0040: 5e30 7861 3537 6430 3762 3866 6566 3830 ->  ^0xa57d07b8fef80
+0050: 6162 3542 0a25 3839 4424 202d 4b4d 6666 ->  ab5B.%89D$ -KMff
+0060: 6666 6666 6666 6638 3161 6635 6162 7647 ->  fffffff81af5abvG
+0070: 7a64 6c25 7d75 3275 7275 545a 250c 0c79 ->  zdl%}u2uruTZ%..y
+0080: 0a65 3e7e 2e73 4b31 3232 3432 3739 3037 ->  .e>~.sK122427907
+0090: 334c 503f 4f58 5952 3329 2d31 3436 3739 ->  3LP?OXYR3)-14679
+00a0: 3038 3130 343a 5d56 3b00                ->  08104:]V;.
+
+Error in test 62: ft_printf("3*-C\r%dNFE%x"@t/1g!)a", -634557003, 754741068): returned: 17, but expected: 35
+Error in test 63: ft_printf("-1e|"i!Dm%u4Yn4$T;d%XS7AB%sy)E};oM%%"^sa%s_.4Mz*x", 657173394, -946076191, "KD$<K:\fo[>(b)MQKewK9$B8dRCgU+<yGXwlp|j%HncwSL=;PrX1l7\"W-uOOv)4fxV4 \r.2rMtj&/B#", "*mAE\rZ1N\t%6|'%x-ebKa?_\f#-9Ewzn\nvd\">m&I 0usg_}K_@|e\v7v`"): returned: 39, but expected: 189
+Error in test 64: ft_printf("}W4dc,SL%%)k&|;_PW%X%uh%p%dArc6TTnix%uel+%pY"ni PB}%x", -1938307481, 493379361, (void *)-4292779150439863702, -692915055, 1363923550, (void *)6748478757587865484, -658325135): returned: 37, but expected: 119
+Error in test 64: ft_printf("}W4dc,SL%%)k&|;_PW%X%uh%p%dArc6TTnix%uel+%pY"ni PB}%x", -1938307481, 493379361, (void *)-4292779150439863702, -692915055, 1363923550, (void *)6748478757587865484, -658325135): different memory
+expected:
+0000: 7d57 3464 632c 534c 2529 6b26 7c3b 5f50 ->  }W4dc,SL%)k&|;_P
+0010: 5738 4337 3743 3636 3734 3933 3337 3933 ->  W8C77C6674933793
+0020: 3631 6830 7863 3436 6366 6331 6235 3664 ->  61h0xc46cfc1b56d
+0030: 3432 6136 612d 3639 3239 3135 3035 3541 ->  42a6a-692915055A
+0040: 7263 3654 546e 6978 3133 3633 3932 3335 ->  rc6TTnix13639235
+0050: 3530 656c 2b30 7835 6461 3736 3961 6364 ->  50el+0x5da769acd
+0060: 3034 6234 6638 6359 226e 6920 5042 7d64 ->  04b4f8cY"ni PB}d
+0070: 3863 3263 3137 3100 1111 1111 1111 1111 ->  8c2c171.........
+yours:
+0000: 7d57 3464 632c 534c 2529 6b26 7c3b 5f50 ->  }W4dc,SL%)k&|;_P
+0010: 5738 4337 3743 3636 3734 3933 3337 3933 ->  W8C77C6674933793
+0020: 3631 6830 7863 3436 6366 6331 6235 3664 ->  61h0xc46cfc1b56d
+0030: 3432 6136 612d 3639 3239 3135 3035 3541 ->  42a6a-692915055A
+0040: 7263 3654 546e 6978 3133 3633 3932 3335 ->  rc6TTnix13639235
+0050: 3530 656c 2b30 7835 6461 3736 3961 6364 ->  50el+0x5da769acd
+0060: 3034 6234 6638 6359 226e 6920 5042 7d66 ->  04b4f8cY"ni PB}f
+0070: 6666 6666 6666 6664 3863 3263 3137 3100 ->  fffffffd8c2c171.
+
+Error in test 65: ft_printf("/4 sq%xf%xk~4c/?M/\t%xBg*,Ap HK]%%`\r+Q;}\\tP'%u_Z>52J5%cLpgo??1xx%sn>UW|'xLm%%Q;TeF4\^&", 1291701464, -1057460726, 1516389700, 721411868, -614213817, "Xl1hln%\r&\"pXF\rI'uC>F1bO2(Jk<BWP\rV/Ymw,\tqOw9!y @N\vJtn,DCc#pB]\n\v_r;mwz\t\tsH,\tw`{$2U+itFo4Ff"): returned: 69, but expected: 193
+Error in test 65: ft_printf("/4 sq%xf%xk~4c/?M/\t%xBg*,Ap HK]%%`\r+Q;}\\tP'%u_Z>52J5%cLpgo??1xx%sn>UW|'xLm%%Q;TeF4\^&", 1291701464, -1057460726, 1516389700, 721411868, -614213817, "Xl1hln%\r&\"pXF\rI'uC>F1bO2(Jk<BWP\rV/Ymw,\tqOw9!y @N\vJtn,DCc#pB]\n\v_r;mwz\t\tsH,\tw`{$2U+itFo4Ff"): different memory
+expected:
+0000: 2f34 2073 7134 6366 6463 6364 3866 6330 ->  /4 sq4cfdccd8fc0
+0010: 6638 3665 3061 6b7e 3463 2f3f 4d2f 0935 ->  f86e0ak~4c/?M/.5
+0020: 6136 3234 3534 3442 672a 2c41 7020 484b ->  a624544Bg*,Ap HK
+0030: 5d25 600d 2b51 3b7d 5c09 5027 3732 3134 ->  ]%`.+Q;}\.P'7214
+0040: 3131 3836 385f 5a3e 3532 4a35 474c 7067 ->  11868_Z>52J5GLpg
+0050: 6f3f 3f31 7878 586c 3168 6c6e 250d 2622 ->  o??1xxXl1hln%.&"
+0060: 7058 460d 4927 7543 3e46 3162 4f32 284a ->  pXF.I'uC>F1bO2(J
+0070: 6b3c 4257 500d 562f 596d 772c 0971 4f77 ->  k<BWP.V/Ymw,.qOw
+0080: 3921 7920 404e 0b4a 746e 2c44 4363 2370 ->  9!y @N.Jtn,DCc#p
+0090: 425d 0a0b 5f72 3b6d 777a 0909 7348 2c09 ->  B].._r;mwz..sH,.
+00a0: 7760 7b24 3255 2b69 7446 6f34 4666 6e3e ->  w`{$2U+itFo4Ffn>
+00b0: 5557 7c27 784c 6d25 513b 5465 4634 5c5e ->  UW|'xLm%Q;TeF4\^
+00c0: 2600 1111 1111 1111 1111                ->  &.........
+yours:
+0000: 2f34 2073 7134 6366 6463 6364 3866 6666 ->  /4 sq4cfdccd8fff
+0010: 6666 6666 6666 6330 6638 3665 3061 6b7e ->  ffffffc0f86e0ak~
+0020: 3463 2f3f 4d2f 0935 6136 3234 3534 3442 ->  4c/?M/.5a624544B
+0030: 672a 2c41 7020 484b 5d25 600d 2b51 3b7d ->  g*,Ap HK]%`.+Q;}
+0040: 5c09 5027 3732 3134 3131 3836 385f 5a3e ->  \.P'721411868_Z>
+0050: 3532 4a35 474c 7067 6f3f 3f31 7878 586c ->  52J5GLpgo??1xxXl
+0060: 3168 6c6e 250d 2622 7058 460d 4927 7543 ->  1hln%.&"pXF.I'uC
+0070: 3e46 3162 4f32 284a 6b3c 4257 500d 562f ->  >F1bO2(Jk<BWP.V/
+0080: 596d 772c 0971 4f77 3921 7920 404e 0b4a ->  Ymw,.qOw9!y @N.J
+0090: 746e 2c44 4363 2370 425d 0a0b 5f72 3b6d ->  tn,DCc#pB].._r;m
+00a0: 777a 0909 7348 2c09 7760 7b24 3255 2b69 ->  wz..sH,.w`{$2U+i
+00b0: 7446 6f34 4666 6e3e 5557 7c27 784c 6d25 ->  tFo4Ffn>UW|'xLm%
+00c0: 513b 5465 4634 5c5e 2600                ->  Q;TeF4\^&.
+
+Error in test 66: ft_printf("@:! H!(%s\ttQ"nPp1:%p!FPRxwcn%Xi_<,#8/h%u!J""%i$7";b}\n6g%%76[L", "y>z:9b@er,_ifi.r3hY0Ix>|l99d\"{P|hK- %M+G4nUKin/Ns-3MVQx0DIUf\t2>4LT\txaVeA(75uB", (void *)-2961171040352935410, 1041973219, 624928340, 2079962363): returned: 49, but expected: 172
+Error in test 67: ft_printf("vn8;K,Q%ib{GG#C[%p%icT{u9|6T%sO`%%"\vO\t%XfZ$%%*%p%d:oQK0PWx,.", 2020786295, (void *)-4674365533640105378, -498948518, "9(3N(VZ0V\\E\\RhJ:[ZIm|~`SG7'(h@-e1i\v&p)\\e4s/P(\"9)GH;,y}<M ZZVp.H\r#Ry_UT!]p &", 1975615132, (void *)2898458324182067919, 249980104): returned: 42, but expected: 192
+Error in test 68: ft_printf("lL9j(V%dvE %uLU%dx%svK", 287353883, 526587554, -896167304, "q4W#_@SR\"ky\n&-zxF'LvryF)=GP3>\no:>\\MLuI1\f^y\rf)4\t\\LWCc#jX"): returned: 14, but expected: 97
+Error in test 69: ft_printf("4DV8%u%p@b~4/RR>%d#0-X\W%p\ttJx0\r\r$~%x(yBoY%d", 1158894717, (void *)3065621887638898526, -427661720, (void *)7278687354860677095, -1446973037, 1429161834): returned: 32, but expected: 106
+Error in test 69: ft_printf("4DV8%u%p@b~4/RR>%d#0-X\W%p\ttJx0\r\r$~%x(yBoY%d", 1158894717, (void *)3065621887638898526, -427661720, (void *)7278687354860677095, -1446973037, 1429161834): different memory
+expected:
+0000: 3444 5638 3131 3538 3839 3437 3137 3078 ->  4DV811588947170x
+0010: 3261 3862 3436 6464 3463 3631 3037 3565 ->  2a8b46dd4c61075e
+0020: 4062 7e34 2f52 523e 2d34 3237 3636 3137 ->  @b~4/RR>-4276617
+0030: 3230 2330 2d58 5c57 3078 3635 3033 3137 ->  20#0-X\W0x650317
+0040: 3935 6339 3939 3237 6537 0974 4a78 300d ->  95c99927e7.tJx0.
+0050: 0d24 7e61 3963 3066 3139 3328 7942 6f59 ->  .$~a9c0f193(yBoY
+0060: 3134 3239 3136 3138 3334 0011 1111 1111 ->  1429161834......
+yours:
+0000: 3444 5638 3131 3538 3839 3437 3137 3078 ->  4DV811588947170x
+0010: 3261 3862 3436 6464 3463 3631 3037 3565 ->  2a8b46dd4c61075e
+0020: 4062 7e34 2f52 523e 2d34 3237 3636 3137 ->  @b~4/RR>-4276617
+0030: 3230 2330 2d58 5c57 3078 3635 3033 3137 ->  20#0-X\W0x650317
+0040: 3935 6339 3939 3237 6537 0974 4a78 300d ->  95c99927e7.tJx0.
+0050: 0d24 7e66 6666 6666 6666 6661 3963 3066 ->  .$~ffffffffa9c0f
+0060: 3139 3328 7942 6f59 3134 3239 3136 3138 ->  193(yBoY14291618
+0070: 3334 00                                 ->  34.
+
+Error in test 70: ft_printf("b ;3OVz[m$%X)5"#%i%%)%pZ}RY%X7\nc#jK q=%uN=Q!#%p4\f(3I|", 1136398457, 1574075139, (void *)8926439131362215679, -129084294, -1073366359, (void *)-3863841053512731709): returned: 39, but expected: 112
+Error in test 70: ft_printf("b ;3OVz[m$%X)5"#%i%%)%pZ}RY%X7\nc#jK q=%uN=Q!#%p4\f(3I|", 1136398457, 1574075139, (void *)8926439131362215679, -129084294, -1073366359, (void *)-3863841053512731709): different memory
+expected:
+0000: 6220 3b33 4f56 7a5b 6d24 3433 4243 3130 ->  b ;3OVz[m$43BC10
+0010: 3739 2935 2223 3135 3734 3037 3531 3339 ->  79)5"#1574075139
+0020: 2529 3078 3762 6531 3135 3138 3764 6664 ->  %)0x7be115187dfd
+0030: 6336 6666 5a7d 5259 4638 3445 3534 3741 ->  c6ffZ}RYF84E547A
+0040: 370a 6323 6a4b 2071 3d33 3232 3136 3030 ->  7.c#jK q=3221600
+0050: 3933 374e 3d51 2123 3078 6361 3630 6531 ->  937N=Q!#0xca60e1
+0060: 3038 3838 6364 3733 6333 340c 2833 497c ->  0888cd73c34.(3I|
+0070: 0011                                    ->  ..
+yours:
+0000: 6220 3b33 4f56 7a5b 6d24 3433 4243 3130 ->  b ;3OVz[m$43BC10
+0010: 3739 2935 2223 3135 3734 3037 3531 3339 ->  79)5"#1574075139
+0020: 2529 3078 3762 6531 3135 3138 3764 6664 ->  %)0x7be115187dfd
+0030: 6336 6666 5a7d 5259 4638 3445 3534 3741 ->  c6ffZ}RYF84E547A
+0040: 370a 6323 6a4b 2071 3d2d 3130 3733 3336 ->  7.c#jK q=-107336
+0050: 3633 3539 4e3d 5121 2330 7863 6136 3065 ->  6359N=Q!#0xca60e
+0060: 3130 3838 3863 6437 3363 3334 0c28 3349 ->  10888cd73c34.(3I
+0070: 7c00                                    ->  |.
+
+Error in test 71: ft_printf("_%u=F%xE%x_8"_@s[I2%%;\fG[0tR%X\n.U1\nv%dIz|bnNBVP\v%u\?v\r%i%p~@%%I~Fc!", 524795588, -1973917596, -423438875, -899205470, 662314964, 207468427, 564608698, (void *)-7477278980705571798): returned: 47, but expected: 127
+Error in test 71: ft_printf("_%u=F%xE%x_8"_@s[I2%%;\fG[0tR%X\n.U1\nv%dIz|bnNBVP\v%u\?v\r%i%p~@%%I~Fc!", 524795588, -1973917596, -423438875, -899205470, 662314964, 207468427, 564608698, (void *)-7477278980705571798): different memory
+expected:
+0000: 5f35 3234 3739 3535 3838 3d46 3861 3538 ->  _524795588=F8a58
+0010: 3638 3634 4565 3663 3264 3565 355f 3822 ->  6864Ee6c2d5e5_8"
+0020: 5f40 735b 4932 253b 0c47 5b30 7452 4341 ->  _@s[I2%;.G[0tRCA
+0030: 3637 3336 4132 0a2e 5531 0a76 3636 3233 ->  6736A2..U1.v6623
+0040: 3134 3936 3449 7a7c 626e 4e42 5650 0b32 ->  14964Iz|bnNBVP.2
+0050: 3037 3436 3834 3237 5c3f 760d 3536 3436 ->  07468427\?v.5646
+0060: 3038 3639 3830 7839 3833 6235 6536 3232 ->  086980x983b5e622
+0070: 3438 6361 6332 617e 4025 497e 4663 2100 ->  48cac2a~@%I~Fc!.
+yours:
+0000: 5f35 3234 3739 3535 3838 3d46 6666 6666 ->  _524795588=Fffff
+0010: 6666 6666 3861 3538 3638 3634 4566 6666 ->  ffff8a586864Efff
+0020: 6666 6666 6665 3663 3264 3565 355f 3822 ->  fffffe6c2d5e5_8"
+0030: 5f40 735b 4932 253b 0c47 5b30 7452 4341 ->  _@s[I2%;.G[0tRCA
+0040: 3637 3336 4132 0a2e 5531 0a76 3636 3233 ->  6736A2..U1.v6623
+0050: 3134 3936 3449 7a7c 626e 4e42 5650 0b32 ->  14964Iz|bnNBVP.2
+0060: 3037 3436 3834 3237 5c3f 760d 3536 3436 ->  07468427\?v.5646
+0070: 3038 3639 3830 7839 3833 6235 6536 3232 ->  086980x983b5e622
+0080: 3438 6361 6332 617e 4025 497e 4663 2100 ->  48cac2a~@%I~Fc!.
+
+Error in test 72: ft_printf("T|\tYxla%X$ SQC"%%VFdE%%{rJ/4.[NC%X;o672u87%X5g]3BKv%iPL\tPV f", 1009346559, 1966656166, 134670746, -412839809): returned: 48, but expected: 83
+Error in test 73: ft_printf("%Xk9=K PHJv%s", -424660723, "=_Klyo!=]*\n@:`N~?eVxz\v 31q&5SOnh4v(1  SA]vK\nX:1Hte\tY#5\n/>O02jdwL-`D\\hKJ|'>?b2<W-"): returned: 9, but expected: 97
+Error in test 74: ft_printf("NumA|@0j%ugvAf]$FBPh%p\rs^("AKw%ubR![n%iC{%%gxYib>B%i9'.SSk", -1044784923, (void *)8943289129981422144, -9598334, 471285177, 151609690): returned: 46, but expected: 103
+Error in test 74: ft_printf("NumA|@0j%ugvAf]$FBPh%p\rs^("AKw%ubR![n%iC{%%gxYib>B%i9'.SSk", -1044784923, (void *)8943289129981422144, -9598334, 471285177, 151609690): different memory
+expected:
+0000: 4e75 6d41 7c40 306a 3332 3530 3138 3233 ->  NumA|@0j32501823
+0010: 3733 6776 4166 5d24 4642 5068 3078 3763 ->  73gvAf]$FBPh0x7c
+0020: 3163 6632 3134 3834 3237 6161 3430 0d73 ->  1cf2148427aa40.s
+0030: 5e28 2241 4b77 3432 3835 3336 3839 3632 ->  ^("AKw4285368962
+0040: 6252 215b 6e34 3731 3238 3531 3737 437b ->  bR![n471285177C{
+0050: 2567 7859 6962 3e42 3135 3136 3039 3639 ->  %gxYib>B15160969
+0060: 3039 272e 5353 6b00                     ->  09'.SSk.
+yours:
+0000: 4e75 6d41 7c40 306a 2d31 3034 3437 3834 ->  NumA|@0j-1044784
+0010: 3932 3367 7641 665d 2446 4250 6830 7837 ->  923gvAf]$FBPh0x7
+0020: 6331 6366 3231 3438 3432 3761 6134 300d ->  c1cf2148427aa40.
+0030: 735e 2822 414b 772d 3935 3938 3333 3462 ->  s^("AKw-9598334b
+0040: 5221 5b6e 3437 3132 3835 3137 3743 7b25 ->  R![n471285177C{%
+0050: 6778 5969 623e 4231 3531 3630 3936 3930 ->  gxYib>B151609690
+0060: 3927 2e53 536b 0011                     ->  9'.SSk..
+
+Error in test 75: ft_printf("7o%pA ac:$HI`%d,rfiAVeQ%x[cMS%ck\tl%cOa//\ry5%x8pB8\n~", (void *)-7740851044323213181, 1165106501, 1667223164, -2094486155, -707054976, 335222861): returned: 39, but expected: 85
+Error in test 76: ft_printf("DZw@sM%X{ 7%ca=x%dMx6$Zs~40x%xg&3w.~%%]lA,%c`fIJ\nu-%d<2I[%ut", 1210604719, 622661283, 1047377555, -370335045, -473730829, 852657077, 38688706): returned: 44, but expected: 90
+Error in test 76: ft_printf("DZw@sM%X{ 7%ca=x%dMx6$Zs~40x%xg&3w.~%%]lA,%c`fIJ\nu-%d<2I[%ut", 1210604719, 622661283, 1047377555, -370335045, -473730829, 852657077, 38688706): different memory
+expected:
+0000: 445a 7740 734d 3438 3238 3543 4146 7b20 ->  DZw@sM48285CAF{ 
+0010: 37a3 613d 7831 3034 3733 3737 3535 354d ->  7.a=x1047377555M
+0020: 7836 245a 737e 3430 7865 3965 6432 3262 ->  x6$Zs~40xe9ed22b
+0030: 6267 2633 772e 7e25 5d6c 412c f360 6649 ->  bg&3w.~%]lA,.`fI
+0040: 4a0a 752d 3835 3236 3537 3037 373c 3249 ->  J.u-852657077<2I
+0050: 5b33 3836 3838 3730 3674 0011 1111 1111 ->  [38688706t......
+yours:
+0000: 445a 7740 734d 3438 3238 3543 4146 7b20 ->  DZw@sM48285CAF{ 
+0010: 37a3 613d 7831 3034 3733 3737 3535 354d ->  7.a=x1047377555M
+0020: 7836 245a 737e 3430 7866 6666 6666 6666 ->  x6$Zs~40xfffffff
+0030: 6665 3965 6432 3262 6267 2633 772e 7e25 ->  fe9ed22bbg&3w.~%
+0040: 5d6c 412c f360 6649 4a0a 752d 3835 3236 ->  ]lA,.`fIJ.u-8526
+0050: 3537 3037 373c 3249 5b33 3836 3838 3730 ->  57077<2I[3868870
+0060: 3674 00                                 ->  6t.
+
+Error in test 77: ft_printf("\ %%rh07u%X6\@I;%u%uMb0\t%pa0! *47T%djo22{%d%df%xCA", -493693340, -1854682484, -727543571, (void *)6818478721532433950, 1079803411, 1264282888, -263438908, 252244341): returned: 32, but expected: 116
+Error in test 77: ft_printf("\ %%rh07u%X6\@I;%u%uMb0\t%pa0! *47T%djo22{%d%df%xCA", -493693340, -1854682484, -727543571, (void *)6818478721532433950, 1079803411, 1264282888, -263438908, 252244341): different memory
+expected:
+0000: 5c20 2572 6830 3775 4532 3932 4436 3634 ->  \ %rh07uE292D664
+0010: 365c 4049 3b32 3434 3032 3834 3831 3233 ->  6\@I;24402848123
+0020: 3536 3734 3233 3732 354d 6230 0930 7835 ->  567423725Mb0.0x5
+0030: 6561 3031 6134 3537 3938 3031 3631 6561 ->  ea01a457980161ea
+0040: 3021 202a 3437 5431 3037 3938 3033 3431 ->  0! *47T107980341
+0050: 316a 6f32 327b 3132 3634 3238 3238 3838 ->  1jo22{1264282888
+0060: 2d32 3633 3433 3839 3038 6666 3038 6631 ->  -263438908ff08f1
+0070: 3735 4341 0011                          ->  75CA..
+yours:
+0000: 5c20 2572 6830 3775 4532 3932 4436 3634 ->  \ %rh07uE292D664
+0010: 365c 4049 3b2d 3138 3534 3638 3234 3834 ->  6\@I;-1854682484
+0020: 2d37 3237 3534 3335 3731 4d62 3009 3078 ->  -727543571Mb0.0x
+0030: 3565 6130 3161 3435 3739 3830 3136 3165 ->  5ea01a457980161e
+0040: 6130 2120 2a34 3754 3130 3739 3830 3334 ->  a0! *47T10798034
+0050: 3131 6a6f 3232 7b31 3236 3432 3832 3838 ->  11jo22{126428288
+0060: 382d 3236 3334 3338 3930 3866 6630 3866 ->  8-263438908ff08f
+0070: 3137 3543 4100                          ->  175CA.
+
+Error in test 78: ft_printf("%ua\V3'l=%uT%X\\3?uU\nL$<%X\ra;2", -278924509, -334640887, -1416383347, -496218998): returned: 22, but expected: 58
+Error in test 78: ft_printf("%ua\V3'l=%uT%X\\3?uU\nL$<%X\ra;2", -278924509, -334640887, -1416383347, -496218998): different memory
+expected:
+0000: 3430 3136 3034 3237 3837 615c 5633 276c ->  4016042787a\V3'l
+0010: 3d33 3936 3033 3236 3430 3954 4142 3933 ->  =3960326409TAB93
+0020: 4234 3844 5c5c 333f 7555 0a4c 243c 4532 ->  B48D\\3?uU.L$<E2
+0030: 3643 3443 3841 0d61 3b32 00             ->  6C4C8A.a;2.
+yours:
+0000: 2d32 3738 3932 3435 3039 615c 5633 276c ->  -278924509a\V3'l
+0010: 3d2d 3333 3436 3430 3838 3754 4142 3933 ->  =-334640887TAB93
+0020: 4234 3844 5c5c 333f 7555 0a4c 243c 4532 ->  B48D\\3?uU.L$<E2
+0030: 3643 3443 3841 0d61 3b32 00             ->  6C4C8A.a;2.
+
+Error in test 79: ft_printf("%pfm.b%i%u8='E%cevAaW'Q%cX{NK", (void *)1402054946384050987, 1718801574, 1632692587, -469717412, 382698197): returned: 19, but expected: 59
+Error in test 80: ft_printf("\vx\tP^%x6Rln=C$iW%p1. \t%x%%mb,-s%cc./", 852850673, (void *)-3761101043713579892, -1015718054, 2088602400): returned: 26, but expected: 62
+Error in test 80: ft_printf("\vx\tP^%x6Rln=C$iW%p1. \t%x%%mb,-s%cc./", 852850673, (void *)-3761101043713579892, -1015718054, 2088602400): different memory
+expected:
+0000: 0b78 0950 5e33 3264 3537 3766 3136 526c ->  .x.P^32d577f16Rl
+0010: 6e3d 4324 6957 3078 6362 6364 6532 3837 ->  n=C$iW0xcbcde287
+0020: 3235 3139 6534 3863 312e 2009 6333 3735 ->  2519e48c1. .c375
+0030: 3566 3561 256d 622c 2d73 2063 2e2f 0011 ->  5f5a%mb,-s c./..
+yours:
+0000: 0b78 0950 5e33 3264 3537 3766 3136 526c ->  .x.P^32d577f16Rl
+0010: 6e3d 4324 6957 3078 6362 6364 6532 3837 ->  n=C$iW0xcbcde287
+0020: 3235 3139 6534 3863 312e 2009 6666 6666 ->  2519e48c1. .ffff
+0030: 6666 6666 6333 3735 3566 3561 256d 622c ->  ffffc3755f5a%mb,
+0040: 2d73 2063 2e2f 00                       ->  -s c./.
+
+Error in test 81: ft_printf("J+2g%x>ck\r\rw6s'%X~$l!Hd3&%%"F%s$\v2V%d\{H+X0p", 365441238, 268964769, "_{/`whs:N+*\r!GjhUw%>!|M2JY(EBr}|Z\\Y3VSrs&0{6\f\f$fff/Q\"-sSPEo", -1739468485): returned: 34, but expected: 121
+Error in test 82: ft_printf("]TPN;u)5%i?QP&%ignz(%uC4%xi7y*vS", 362288484, -1829653386, 1885382329, -1278220885): returned: 24, but expected: 62
+Error in test 82: ft_printf("]TPN;u)5%i?QP&%ignz(%uC4%xi7y*vS", 362288484, -1829653386, 1885382329, -1278220885): different memory
+expected:
+0000: 5d54 504e 3b75 2935 3336 3232 3838 3438 ->  ]TPN;u)536228848
+0010: 343f 5150 262d 3138 3239 3635 3333 3836 ->  4?QP&-1829653386
+0020: 676e 7a28 3138 3835 3338 3233 3239 4334 ->  gnz(1885382329C4
+0030: 6233 6366 6535 6162 6937 792a 7653 0011 ->  b3cfe5abi7y*vS..
+yours:
+0000: 5d54 504e 3b75 2935 3336 3232 3838 3438 ->  ]TPN;u)536228848
+0010: 343f 5150 262d 3138 3239 3635 3333 3836 ->  4?QP&-1829653386
+0020: 676e 7a28 3138 3835 3338 3233 3239 4334 ->  gnz(1885382329C4
+0030: 6666 6666 6666 6666 6233 6366 6535 6162 ->  ffffffffb3cfe5ab
+0040: 6937 792a 7653 00                       ->  i7y*vS.
+
+Error in test 83: ft_printf("Rm\r~Rm%uauHzzNX=%s1KA%sA[", -1560862183, "tPT2Xo*L*:vMxQaN*{+>vmIlk\t@\tq\\0Cq{lc\f2yjRh6<6oF^IAzC312j(aA", "u{BgZ&3:9%}K<i\n&f+;~YV;#9L=\n$DWp~/d3nJ9 G[/a1;NKtw"): returned: 19, but expected: 138
+Error in test 83: ft_printf("Rm\r~Rm%uauHzzNX=%s1KA%sA[", -1560862183, "tPT2Xo*L*:vMxQaN*{+>vmIlk\t@\tq\\0Cq{lc\f2yjRh6<6oF^IAzC312j(aA", "u{BgZ&3:9%}K<i\n&f+;~YV;#9L=\n$DWp~/d3nJ9 G[/a1;NKtw"): different memory
+expected:
+0000: 526d 0d7e 526d 3237 3334 3130 3531 3133 ->  Rm.~Rm2734105113
+0010: 6175 487a 7a4e 583d 7450 5432 586f 2a4c ->  auHzzNX=tPT2Xo*L
+0020: 2a3a 764d 7851 614e 2a7b 2b3e 766d 496c ->  *:vMxQaN*{+>vmIl
+0030: 6b09 4009 715c 3043 717b 6c63 0c32 796a ->  k.@.q\0Cq{lc.2yj
+0040: 5268 363c 366f 465e 4941 7a43 3331 326a ->  Rh6<6oF^IAzC312j
+0050: 2861 4131 4b41 757b 4267 5a26 333a 3925 ->  (aA1KAu{BgZ&3:9%
+0060: 7d4b 3c69 0a26 662b 3b7e 5956 3b23 394c ->  }K<i.&f+;~YV;#9L
+0070: 3d0a 2444 5770 7e2f 6433 6e4a 3920 475b ->  =.$DWp~/d3nJ9 G[
+0080: 2f61 313b 4e4b 7477 415b 0011           ->  /a1;NKtwA[..
+yours:
+0000: 526d 0d7e 526d 2d31 3536 3038 3632 3138 ->  Rm.~Rm-156086218
+0010: 3361 7548 7a7a 4e58 3d74 5054 3258 6f2a ->  3auHzzNX=tPT2Xo*
+0020: 4c2a 3a76 4d78 5161 4e2a 7b2b 3e76 6d49 ->  L*:vMxQaN*{+>vmI
+0030: 6c6b 0940 0971 5c30 4371 7b6c 630c 3279 ->  lk.@.q\0Cq{lc.2y
+0040: 6a52 6836 3c36 6f46 5e49 417a 4333 3132 ->  jRh6<6oF^IAzC312
+0050: 6a28 6141 314b 4175 7b42 675a 2633 3a39 ->  j(aA1KAu{BgZ&3:9
+0060: 257d 4b3c 690a 2666 2b3b 7e59 563b 2339 ->  %}K<i.&f+;~YV;#9
+0070: 4c3d 0a24 4457 707e 2f64 336e 4a39 2047 ->  L=.$DWp~/d3nJ9 G
+0080: 5b2f 6131 3b4e 4b74 7741 5b00           ->  [/a1;NKtwA[.
+
+Error in test 84: ft_printf("O[0%d :L(A%%%X5%ixM;", 1719941411, -622978062, 317806322): returned: 12, but expected: 40
+Error in test 85: ft_printf("TRI%xZovcT"G%i4]?USX{A%xLWD~cm`%uBk;$*^n`a%p\;xqEz", -1761349703, 838739381, -811679613, -1110383606, (void *)-8539660102197024274): returned: 40, but expected: 93
+Error in test 85: ft_printf("TRI%xZovcT"G%i4]?USX{A%xLWD~cm`%uBk;$*^n`a%p\;xqEz", -1761349703, 838739381, -811679613, -1110383606, (void *)-8539660102197024274): different memory
+expected:
+0000: 5452 4939 3730 3365 6662 395a 6f76 6354 ->  TRI9703efb9ZovcT
+0010: 2247 3833 3837 3339 3338 3134 5d3f 5553 ->  "G8387393814]?US
+0020: 587b 4163 6639 6563 3038 334c 5744 7e63 ->  X{Acf9ec083LWD~c
+0030: 6d60 3331 3834 3538 3336 3930 426b 3b24 ->  m`3184583690Bk;$
+0040: 2a5e 6e60 6130 7838 3937 6430 3836 3164 ->  *^n`a0x897d0861d
+0050: 3166 3836 3965 655c 3b78 7145 7a00 1111 ->  1f869ee\;xqEz...
+yours:
+0000: 5452 4966 6666 6666 6666 6639 3730 3365 ->  TRIffffffff9703e
+0010: 6662 395a 6f76 6354 2247 3833 3837 3339 ->  fb9ZovcT"G838739
+0020: 3338 3134 5d3f 5553 587b 4166 6666 6666 ->  3814]?USX{Afffff
+0030: 6666 6663 6639 6563 3038 334c 5744 7e63 ->  fffcf9ec083LWD~c
+0040: 6d60 2d31 3131 3033 3833 3630 3642 6b3b ->  m`-1110383606Bk;
+0050: 242a 5e6e 6061 3078 3839 3764 3038 3631 ->  $*^n`a0x897d0861
+0060: 6431 6638 3639 6565 5c3b 7871 457a 00   ->  d1f869ee\;xqEz.
+
+Error in test 86: ft_printf("{Xlh%%T^qfdfid%x%d\fn%xt%c%X/e\f'GZsg%i[2\Ac.)", -1255963879, -2125833511, -1697279342, -1848125071, 2130699378, 1281031146): returned: 30, but expected: 77
+Error in test 86: ft_printf("{Xlh%%T^qfdfid%x%d\fn%xt%c%X/e\f'GZsg%i[2\Ac.)", -1255963879, -2125833511, -1697279342, -1848125071, 2130699378, 1281031146): different memory
+expected:
+0000: 7b58 6c68 2554 5e71 6664 6669 6462 3532 ->  {Xlh%T^qfdfidb52
+0010: 3338 3331 392d 3231 3235 3833 3335 3131 ->  38319-2125833511
+0020: 0c6e 3961 6435 3932 3932 7471 3745 4646 ->  .n9ad59292tq7EFF
+0030: 4534 3732 2f65 0c27 475a 7367 3132 3831 ->  E472/e.'GZsg1281
+0040: 3033 3131 3436 5b32 5c41 632e 2900 1111 ->  031146[2\Ac.)...
+yours:
+0000: 7b58 6c68 2554 5e71 6664 6669 6466 6666 ->  {Xlh%T^qfdfidfff
+0010: 6666 6666 6662 3532 3338 3331 392d 3231 ->  fffffb5238319-21
+0020: 3235 3833 3335 3131 0c6e 6666 6666 6666 ->  25833511.nffffff
+0030: 6666 3961 6435 3932 3932 7471 3745 4646 ->  ff9ad59292tq7EFF
+0040: 4534 3732 2f65 0c27 475a 7367 3132 3831 ->  E472/e.'GZsg1281
+0050: 3033 3131 3436 5b32 5c41 632e 2900      ->  031146[2\Ac.).
+
+Error in test 87: ft_printf("O@/#Oke\%sYFke>o%cUs%%^q}z9&Z-P%u%i.'\ft%sDW%iRD\r(o;ed%i8\r?6`3l(", "m\"hK;W4Cp_6?jC)g;M\"WTKwuxlJE+,lx;9`9\faF", 1698054723, -1261034259, 1281994684, "e2 !9=Y(zrdPS03iz\t9i2]4k|#@#\rXLv", 1165827045, -844241806): returned: 47, but expected: 160
+Error in test 87: ft_printf("O@/#Oke\%sYFke>o%cUs%%^q}z9&Z-P%u%i.'\ft%sDW%iRD\r(o;ed%i8\r?6`3l(", "m\"hK;W4Cp_6?jC)g;M\"WTKwuxlJE+,lx;9`9\faF", 1698054723, -1261034259, 1281994684, "e2 !9=Y(zrdPS03iz\t9i2]4k|#@#\rXLv", 1165827045, -844241806): different memory
+expected:
+0000: 4f40 2f23 4f6b 655c 6d22 684b 3b57 3443 ->  O@/#Oke\m"hK;W4C
+0010: 705f 363f 6a43 2967 3b4d 2257 544b 7775 ->  p_6?jC)g;M"WTKwu
+0020: 786c 4a45 2b2c 6c78 3b39 6039 0c61 4659 ->  xlJE+,lx;9`9.aFY
+0030: 466b 653e 6f43 5573 255e 717d 7a39 265a ->  Fke>oCUs%^q}z9&Z
+0040: 2d50 3330 3333 3933 3330 3337 3132 3831 ->  -P30339330371281
+0050: 3939 3436 3834 2e27 0c74 6532 2021 393d ->  994684.'.te2 !9=
+0060: 5928 7a72 6450 5330 3369 7a09 3969 325d ->  Y(zrdPS03iz.9i2]
+0070: 346b 7c23 4023 0d58 4c76 4457 3131 3635 ->  4k|#@#.XLvDW1165
+0080: 3832 3730 3435 5244 0d28 6f3b 6564 2d38 ->  827045RD.(o;ed-8
+0090: 3434 3234 3138 3036 380d 3f36 6033 6c28 ->  442418068.?6`3l(
+00a0: 0011                                    ->  ..
+yours:
+0000: 4f40 2f23 4f6b 655c 6d22 684b 3b57 3443 ->  O@/#Oke\m"hK;W4C
+0010: 705f 363f 6a43 2967 3b4d 2257 544b 7775 ->  p_6?jC)g;M"WTKwu
+0020: 786c 4a45 2b2c 6c78 3b39 6039 0c61 4659 ->  xlJE+,lx;9`9.aFY
+0030: 466b 653e 6f43 5573 255e 717d 7a39 265a ->  Fke>oCUs%^q}z9&Z
+0040: 2d50 2d31 3236 3130 3334 3235 3931 3238 ->  -P-1261034259128
+0050: 3139 3934 3638 342e 270c 7465 3220 2139 ->  1994684.'.te2 !9
+0060: 3d59 287a 7264 5053 3033 697a 0939 6932 ->  =Y(zrdPS03iz.9i2
+0070: 5d34 6b7c 2340 230d 584c 7644 5731 3136 ->  ]4k|#@#.XLvDW116
+0080: 3538 3237 3034 3552 440d 286f 3b65 642d ->  5827045RD.(o;ed-
+0090: 3834 3432 3431 3830 3638 0d3f 3660 336c ->  8442418068.?6`3l
+00a0: 2800                                    ->  (.
+
+Error in test 88: ft_printf(""u'[%x%i>)$,7:%p\r%ui:Q)", -163873714, 587658290, (void *)6397964299849379611, 30494531): returned: 15, but expected: 58
+Error in test 88: ft_printf(""u'[%x%i>)$,7:%p\r%ui:Q)", -163873714, 587658290, (void *)6397964299849379611, 30494531): different memory
+expected:
+0000: 2275 275b 6636 3362 3763 3465 3538 3736 ->  "u'[f63b7c4e5876
+0010: 3538 3239 303e 2924 2c37 3a30 7835 3863 ->  58290>)$,7:0x58c
+0020: 6132 3261 3230 3232 3732 6631 620d 3330 ->  a22a202272f1b.30
+0030: 3439 3435 3331 693a 5129 0011 1111 1111 ->  494531i:Q)......
+yours:
+0000: 2275 275b 6666 6666 6666 6666 6636 3362 ->  "u'[fffffffff63b
+0010: 3763 3465 3538 3736 3538 3239 303e 2924 ->  7c4e587658290>)$
+0020: 2c37 3a30 7835 3863 6132 3261 3230 3232 ->  ,7:0x58ca22a2022
+0030: 3732 6631 620d 3330 3439 3435 3331 693a ->  72f1b.30494531i:
+0040: 5129 00                                 ->  Q).
+
+Error in test 89: ft_printf("1IDzwI(QA%u%xZ\nCRx`x.'\t%%\rPTZ", 505090799, -576832734): returned: 23, but expected: 41
+Error in test 89: ft_printf("1IDzwI(QA%u%xZ\nCRx`x.'\t%%\rPTZ", 505090799, -576832734): different memory
+expected:
+0000: 3149 447a 7749 2851 4135 3035 3039 3037 ->  1IDzwI(QA5050907
+0010: 3939 6464 3965 3362 3232 5a0a 4352 7860 ->  99dd9e3b22Z.CRx`
+0020: 782e 2709 250d 5054 5a00 1111 1111 1111 ->  x.'.%.PTZ.......
+yours:
+0000: 3149 447a 7749 2851 4135 3035 3039 3037 ->  1IDzwI(QA5050907
+0010: 3939 6666 6666 6666 6666 6464 3965 3362 ->  99ffffffffdd9e3b
+0020: 3232 5a0a 4352 7860 782e 2709 250d 5054 ->  22Z.CRx`x.'.%.PT
+0030: 5a00                                    ->  Z.
+
+Error in test 90: ft_printf("p%i6RXaH _%c{)V%x5%u8b|", 1820268787, -2029681949, 2132093657, -1461133476): returned: 15, but expected: 44
+Error in test 90: ft_printf("p%i6RXaH _%c{)V%x5%u8b|", 1820268787, -2029681949, 2132093657, -1461133476): different memory
+expected:
+0000: 7031 3832 3032 3638 3738 3736 5258 6148 ->  p18202687876RXaH
+0010: 205f e37b 2956 3766 3135 3261 6439 3532 ->   _.{)V7f152ad952
+0020: 3833 3338 3333 3832 3038 627c 0011      ->  8338338208b|..
+yours:
+0000: 7031 3832 3032 3638 3738 3736 5258 6148 ->  p18202687876RXaH
+0010: 205f e37b 2956 3766 3135 3261 6439 352d ->   _.{)V7f152ad95-
+0020: 3134 3631 3133 3334 3736 3862 7c00      ->  14611334768b|.
+
+Error in test 91: ft_printf("v%x);q=)q[b&$%sBl5~I'w86%c;%s4r", -1312987335, "mA.IN]]@-xZTc`GQ0\fu#WdeA=+uV!!\n*_\vzi%VSLeC[1* UN}!M,w\"", 2125179598, "}Rm2V;C'S5p*^\v/u~RT&R93pHhoQ)"): returned: 23, but expected: 115
+Error in test 91: ft_printf("v%x);q=)q[b&$%sBl5~I'w86%c;%s4r", -1312987335, "mA.IN]]@-xZTc`GQ0\fu#WdeA=+uV!!\n*_\vzi%VSLeC[1* UN}!M,w\"", 2125179598, "}Rm2V;C'S5p*^\v/u~RT&R93pHhoQ)"): different memory
+expected:
+0000: 7662 3162 6436 3733 3929 3b71 3d29 715b ->  vb1bd6739);q=)q[
+0010: 6226 246d 412e 494e 5d5d 402d 785a 5463 ->  b&$mA.IN]]@-xZTc
+0020: 6047 5130 0c75 2357 6465 413d 2b75 5621 ->  `GQ0.u#WdeA=+uV!
+0030: 210a 2a5f 0b7a 6925 5653 4c65 435b 312a ->  !.*_.zi%VSLeC[1*
+0040: 2055 4e7d 214d 2c77 2242 6c35 7e49 2777 ->   UN}!M,w"Bl5~I'w
+0050: 3836 ce3b 7d52 6d32 563b 4327 5335 702a ->  86.;}Rm2V;C'S5p*
+0060: 5e0b 2f75 7e52 5426 5239 3370 4868 6f51 ->  ^./u~RT&R93pHhoQ
+0070: 2934 7200 1111 1111 1111 1111           ->  )4r.........
+yours:
+0000: 7666 6666 6666 6666 6662 3162 6436 3733 ->  vffffffffb1bd673
+0010: 3929 3b71 3d29 715b 6226 246d 412e 494e ->  9);q=)q[b&$mA.IN
+0020: 5d5d 402d 785a 5463 6047 5130 0c75 2357 ->  ]]@-xZTc`GQ0.u#W
+0030: 6465 413d 2b75 5621 210a 2a5f 0b7a 6925 ->  deA=+uV!!.*_.zi%
+0040: 5653 4c65 435b 312a 2055 4e7d 214d 2c77 ->  VSLeC[1* UN}!M,w
+0050: 2242 6c35 7e49 2777 3836 ce3b 7d52 6d32 ->  "Bl5~I'w86.;}Rm2
+0060: 563b 4327 5335 702a 5e0b 2f75 7e52 5426 ->  V;C'S5p*^./u~RT&
+0070: 5239 3370 4868 6f51 2934 7200           ->  R93pHhoQ)4r.
+
+Error in test 92: ft_printf("9>IKC0L%sww$z]Fv*^W%x\n3%dyu !TiTD0v%ip7%X~%xJ[2A?kTvF\r%s|DE'5%p0@WPfP2-`", "h;c\\Z3#jL3M]\fj}n9\t%U+v?&\f>`?}\fS0H", 1191595565, 53756879, -1587902975, -945789272, -1329640790, "JZLVJT>O$zb$+<s9gj1X", (void *)-1979547614203602628): returned: 56, but expected: 170
+Error in test 92: ft_printf("9>IKC0L%sww$z]Fv*^W%x\n3%dyu !TiTD0v%ip7%X~%xJ[2A?kTvF\r%s|DE'5%p0@WPfP2-`", "h;c\\Z3#jL3M]\fj}n9\t%U+v?&\f>`?}\fS0H", 1191595565, 53756879, -1587902975, -945789272, -1329640790, "JZLVJT>O$zb$+<s9gj1X", (void *)-1979547614203602628): different memory
+expected:
+0000: 393e 494b 4330 4c68 3b63 5c5a 3323 6a4c ->  9>IKC0Lh;c\Z3#jL
+0010: 334d 5d0c 6a7d 6e39 0925 552b 763f 260c ->  3M].j}n9.%U+v?&.
+0020: 3e60 3f7d 0c53 3048 7777 247a 5d46 762a ->  >`?}.S0Hww$z]Fv*
+0030: 5e57 3437 3036 3465 3264 0a33 3533 3735 ->  ^W47064e2d.35375
+0040: 3638 3739 7975 2021 5469 5444 3076 2d31 ->  6879yu !TiTD0v-1
+0050: 3538 3739 3032 3937 3570 3743 3741 3036 ->  587902975p7C7A06
+0060: 3641 387e 6230 6266 3461 6161 4a5b 3241 ->  6A8~b0bf4aaaJ[2A
+0070: 3f6b 5476 460d 4a5a 4c56 4a54 3e4f 247a ->  ?kTvF.JZLVJT>O$z
+0080: 6224 2b3c 7339 676a 3158 7c44 4527 3530 ->  b$+<s9gj1X|DE'50
+0090: 7865 3438 3733 6265 6564 3736 6331 3933 ->  xe4873beed76c193
+00a0: 6330 4057 5066 5032 2d60 0011 1111 1111 ->  c0@WPfP2-`......
+yours:
+0000: 393e 494b 4330 4c68 3b63 5c5a 3323 6a4c ->  9>IKC0Lh;c\Z3#jL
+0010: 334d 5d0c 6a7d 6e39 0925 552b 763f 260c ->  3M].j}n9.%U+v?&.
+0020: 3e60 3f7d 0c53 3048 7777 247a 5d46 762a ->  >`?}.S0Hww$z]Fv*
+0030: 5e57 3437 3036 3465 3264 0a33 3533 3735 ->  ^W47064e2d.35375
+0040: 3638 3739 7975 2021 5469 5444 3076 2d31 ->  6879yu !TiTD0v-1
+0050: 3538 3739 3032 3937 3570 3743 3741 3036 ->  587902975p7C7A06
+0060: 3641 387e 6666 6666 6666 6666 6230 6266 ->  6A8~ffffffffb0bf
+0070: 3461 6161 4a5b 3241 3f6b 5476 460d 4a5a ->  4aaaJ[2A?kTvF.JZ
+0080: 4c56 4a54 3e4f 247a 6224 2b3c 7339 676a ->  LVJT>O$zb$+<s9gj
+0090: 3158 7c44 4527 3530 7865 3438 3733 6265 ->  1X|DE'50xe4873be
+00a0: 6564 3736 6331 3933 6330 4057 5066 5032 ->  ed76c193c0@WPfP2
+00b0: 2d60 00                                 ->  -`.
+
+Error in test 93: ft_printf("X/vw9%iU%cMf-\r[\v!%u*(LT<6T})J%d J(1BqY%cD%sF9%c\t"D&%d\t79'fF%p\t", 459684469, 977448593, 155314948, -1331371264, 1868951098, "`VV2dA''o\\y})<Y-4=#8O$>$bYXDY5\n}iDr?-c%z\">\\Kv%=/cnVL)-ZSW[JL]4.K5O", 1182172348, 1582011690, (void *)2122524550394385243): returned: 44, but expected: 170
+Error in test 94: ft_printf("3uo%%\nAq%u7:=%ua9.CS:Qkg%%9xcc_.%s`0>sV5%u-z\vj6A#%%1*}`z/74,%Xa{P\r,`~P", -2037356109, 1143856681, "&Kcd,KI\"BaJdG6HQe2[K!^`^/i(:>Lys{J6\v6h;U,wK6n4k]r;u/Ofk~kX!mjbl]~We/", -1162801499, -130264634): returned: 54, but expected: 163
+Error in test 94: ft_printf("3uo%%\nAq%u7:=%ua9.CS:Qkg%%9xcc_.%s`0>sV5%u-z\vj6A#%%1*}`z/74,%Xa{P\r,`~P", -2037356109, 1143856681, "&Kcd,KI\"BaJdG6HQe2[K!^`^/i(:>Lys{J6\v6h;U,wK6n4k]r;u/Ofk~kX!mjbl]~We/", -1162801499, -130264634): different memory
+expected:
+0000: 3375 6f25 0a41 7132 3235 3736 3131 3138 ->  3uo%.Aq225761118
+0010: 3737 3a3d 3131 3433 3835 3636 3831 6139 ->  77:=1143856681a9
+0020: 2e43 533a 516b 6725 3978 6363 5f2e 264b ->  .CS:Qkg%9xcc_.&K
+0030: 6364 2c4b 4922 4261 4a64 4736 4851 6532 ->  cd,KI"BaJdG6HQe2
+0040: 5b4b 215e 605e 2f69 283a 3e4c 7973 7b4a ->  [K!^`^/i(:>Lys{J
+0050: 360b 3668 3b55 2c77 4b36 6e34 6b5d 723b ->  6.6h;U,wK6n4k]r;
+0060: 752f 4f66 6b7e 6b58 216d 6a62 6c5d 7e57 ->  u/Ofk~kX!mjbl]~W
+0070: 652f 6030 3e73 5635 3331 3332 3136 3537 ->  e/`0>sV531321657
+0080: 3937 2d7a 0b6a 3641 2325 312a 7d60 7a2f ->  97-z.j6A#%1*}`z/
+0090: 3734 2c46 3833 4335 3143 3661 7b50 0d2c ->  74,F83C51C6a{P.,
+00a0: 607e 5000 1111                          ->  `~P...
+yours:
+0000: 3375 6f25 0a41 712d 3230 3337 3335 3631 ->  3uo%.Aq-20373561
+0010: 3039 373a 3d31 3134 3338 3536 3638 3161 ->  097:=1143856681a
+0020: 392e 4353 3a51 6b67 2539 7863 635f 2e26 ->  9.CS:Qkg%9xcc_.&
+0030: 4b63 642c 4b49 2242 614a 6447 3648 5165 ->  Kcd,KI"BaJdG6HQe
+0040: 325b 4b21 5e60 5e2f 6928 3a3e 4c79 737b ->  2[K!^`^/i(:>Lys{
+0050: 4a36 0b36 683b 552c 774b 366e 346b 5d72 ->  J6.6h;U,wK6n4k]r
+0060: 3b75 2f4f 666b 7e6b 5821 6d6a 626c 5d7e ->  ;u/Ofk~kX!mjbl]~
+0070: 5765 2f60 303e 7356 352d 3131 3632 3830 ->  We/`0>sV5-116280
+0080: 3134 3939 2d7a 0b6a 3641 2325 312a 7d60 ->  1499-z.j6A#%1*}`
+0090: 7a2f 3734 2c46 3833 4335 3143 3661 7b50 ->  z/74,F83C51C6a{P
+00a0: 0d2c 607e 5000                          ->  .,`~P.
+
+Error in test 95: ft_printf(":4{+2?)y%x18!#DmV%xr%XKFR6H\WE%uV%d%cq\n1*BCQop%skB8ox {b", -1912965609, 740008015, -941626999, 1364102068, -115223740, 532240164, "[0&VO#DdHFdZ?QI2,*`DHK?mSiYp?1\"6/'ylLauJZ@q#?~r~3-mr)4?~#}]bTE"): returned: 42, but expected: 149
+Error in test 95: ft_printf(":4{+2?)y%x18!#DmV%xr%XKFR6H\WE%uV%d%cq\n1*BCQop%skB8ox {b", -1912965609, 740008015, -941626999, 1364102068, -115223740, 532240164, "[0&VO#DdHFdZ?QI2,*`DHK?mSiYp?1\"6/'ylLauJZ@q#?~r~3-mr)4?~#}]bTE"): different memory
+expected:
+0000: 3a34 7b2b 323f 2979 3864 6661 3736 3137 ->  :4{+2?)y8dfa7617
+0010: 3138 2123 446d 5632 6331 6261 3034 6672 ->  18!#DmV2c1ba04fr
+0020: 4337 4446 4539 3839 4b46 5236 485c 5745 ->  C7DFE989KFR6H\WE
+0030: 3133 3634 3130 3230 3638 562d 3131 3532 ->  1364102068V-1152
+0040: 3233 3734 3024 710a 312a 4243 516f 705b ->  23740$q.1*BCQop[
+0050: 3026 564f 2344 6448 4664 5a3f 5149 322c ->  0&VO#DdHFdZ?QI2,
+0060: 2a60 4448 4b3f 6d53 6959 703f 3122 362f ->  *`DHK?mSiYp?1"6/
+0070: 2779 6c4c 6175 4a5a 4071 233f 7e72 7e33 ->  'ylLauJZ@q#?~r~3
+0080: 2d6d 7229 343f 7e23 7d5d 6254 456b 4238 ->  -mr)4?~#}]bTEkB8
+0090: 6f78 207b 6200 1111 1111 1111 1111      ->  ox {b.........
+yours:
+0000: 3a34 7b2b 323f 2979 6666 6666 6666 6666 ->  :4{+2?)yffffffff
+0010: 3864 6661 3736 3137 3138 2123 446d 5632 ->  8dfa761718!#DmV2
+0020: 6331 6261 3034 6672 4337 4446 4539 3839 ->  c1ba04frC7DFE989
+0030: 4b46 5236 485c 5745 3133 3634 3130 3230 ->  KFR6H\WE13641020
+0040: 3638 562d 3131 3532 3233 3734 3024 710a ->  68V-115223740$q.
+0050: 312a 4243 516f 705b 3026 564f 2344 6448 ->  1*BCQop[0&VO#DdH
+0060: 4664 5a3f 5149 322c 2a60 4448 4b3f 6d53 ->  FdZ?QI2,*`DHK?mS
+0070: 6959 703f 3122 362f 2779 6c4c 6175 4a5a ->  iYp?1"6/'ylLauJZ
+0080: 4071 233f 7e72 7e33 2d6d 7229 343f 7e23 ->  @q#?~r~3-mr)4?~#
+0090: 7d5d 6254 456b 4238 6f78 207b 6200      ->  }]bTEkB8ox {b.
+
+Error in test 96: ft_printf("TAJTv|%p%xIT@=m*yxw;%uc{K{e%p%c%iS;c-mc5Z}%X%d*7vjd1i%iRzEKz%%-M7)3X\r", (void *)6291778079402315535, 569240790, -1993272783, (void *)5200824309154190512, 2004420413, 522832375, -1820246204, -805944263, 2061174599): returned: 49, but expected: 142
+Error in test 96: ft_printf("TAJTv|%p%xIT@=m*yxw;%uc{K{e%p%c%iS;c-mc5Z}%X%d*7vjd1i%iRzEKz%%-M7)3X\r", (void *)6291778079402315535, 569240790, -1993272783, (void *)5200824309154190512, 2004420413, 522832375, -1820246204, -805944263, 2061174599): different memory
+expected:
+0000: 5441 4a54 767c 3078 3537 3530 6532 6433 ->  TAJTv|0x5750e2d3
+0010: 6634 3564 3466 3066 3231 6564 6563 6436 ->  f45d4f0f21edecd6
+0020: 4954 403d 6d2a 7978 773b 3233 3031 3639 ->  IT@=m*yxw;230169
+0030: 3435 3133 637b 4b7b 6530 7834 3832 6430 ->  4513c{K{e0x482d0
+0040: 6132 3736 6535 6131 3462 303d 3532 3238 ->  a276e5a14b0=5228
+0050: 3332 3337 3553 3b63 2d6d 6335 5a7d 3933 ->  32375S;c-mc5Z}93
+0060: 3831 3346 3434 2d38 3035 3934 3432 3633 ->  813F44-805944263
+0070: 2a37 766a 6431 6932 3036 3131 3734 3539 ->  *7vjd1i206117459
+0080: 3952 7a45 4b7a 252d 4d37 2933 580d 0011 ->  9RzEKz%-M7)3X...
+yours:
+0000: 5441 4a54 767c 3078 3537 3530 6532 6433 ->  TAJTv|0x5750e2d3
+0010: 6634 3564 3466 3066 3231 6564 6563 6436 ->  f45d4f0f21edecd6
+0020: 4954 403d 6d2a 7978 773b 2d31 3939 3332 ->  IT@=m*yxw;-19932
+0030: 3732 3738 3363 7b4b 7b65 3078 3438 3264 ->  72783c{K{e0x482d
+0040: 3061 3237 3665 3561 3134 6230 3d35 3232 ->  0a276e5a14b0=522
+0050: 3833 3233 3735 533b 632d 6d63 355a 7d39 ->  832375S;c-mc5Z}9
+0060: 3338 3133 4634 342d 3830 3539 3434 3236 ->  3813F44-80594426
+0070: 332a 3776 6a64 3169 3230 3631 3137 3435 ->  3*7vjd1i20611745
+0080: 3939 527a 454b 7a25 2d4d 3729 3358 0d00 ->  99RzEKz%-M7)3X..
+
+Error in test 97: ft_printf("%p\t:G%p-p\rk>5B5z%uhy0Bu%c"y!i*Knp%xc%c cG", (void *)8359836602376796243, (void *)3888656388009111700, -1123523591, 600025594, 1882167560, 87886364): returned: 29, but expected: 85
+Error in test 97: ft_printf("%p\t:G%p-p\rk>5B5z%uhy0Bu%c"y!i*Knp%xc%c cG", (void *)8359836602376796243, (void *)3888656388009111700, -1123523591, 600025594, 1882167560, 87886364): different memory
+expected:
+0000: 3078 3734 3034 3162 3138 6638 6661 3338 ->  0x74041b18f8fa38
+0010: 3533 093a 4730 7833 3566 3734 3836 3163 ->  53.:G0x35f74861c
+0020: 3464 3633 3039 342d 700d 6b3e 3542 357a ->  4d63094-p.k>5B5z
+0030: 3331 3731 3434 3337 3035 6879 3042 75fa ->  3171443705hy0Bu.
+0040: 2279 2169 2a4b 6e70 3730 3266 3939 3038 ->  "y!i*Knp702f9908
+0050: 631c 2063 4700 11                       ->  c. cG..
+yours:
+0000: 3078 3734 3034 3162 3138 6638 6661 3338 ->  0x74041b18f8fa38
+0010: 3533 093a 4730 7833 3566 3734 3836 3163 ->  53.:G0x35f74861c
+0020: 3464 3633 3039 342d 700d 6b3e 3542 357a ->  4d63094-p.k>5B5z
+0030: 2d31 3132 3335 3233 3539 3168 7930 4275 ->  -1123523591hy0Bu
+0040: fa22 7921 692a 4b6e 7037 3032 6639 3930 ->  ."y!i*Knp702f990
+0050: 3863 1c20 6347 00                       ->  8c. cG.
+
+Error in test 98: ft_printf("\t| S=,9]5%pYC%p%XQp=*$4", (void *)37088792669808458, (void *)5032668361869537208, -480983437): returned: 17, but expected: 59
+Error in test 99: ft_printf("`HMcK)k\nh%s]p2*+yMR%u\dA%d&d[%p+ =E%Xl85E'B%p%xiF_\vNN99%sI\v%xd\rXP%d}H", "7yh?qm3};ZnsPNv!rkjX<!6@\nj'0aian&hbV/sVl4I86fC~", 1629973622, -1182861687, (void *)-3926852235645689523, -1542487944, (void *)5629579742481014791, 82124733, "rgv,]ss>W[/c[z\"+O@.xJ_&Gw,>!z", 882949116, -1214048153): returned: 49, but expected: 216
+Error in test 100: ft_printf("\tV,O%Xn\ z8%u"^\-CVK<zy%u)[]\t#{nS%u\t%xW?|}Tg%%#U67N%Xgx_]^zz%c", -583159277, -196985197, -1161228873, 1495877658, 2065439309, -1772251031, 2074546978): returned: 46, but expected: 102
+Error in test 100: ft_printf("\tV,O%Xn\ z8%u"^\-CVK<zy%u)[]\t#{nS%u\t%xW?|}Tg%%#U67N%Xgx_]^zz%c", -583159277, -196985197, -1161228873, 1495877658, 2065439309, -1772251031, 2074546978): different memory
+expected:
+0000: 0956 2c4f 4444 3344 4232 3133 6e5c 207a ->  .V,ODD3DB213n\ z
+0010: 3834 3039 3739 3832 3039 3922 5e5c 2d43 ->  84097982099"^\-C
+0020: 564b 3c7a 7933 3133 3337 3338 3432 3329 ->  VK<zy3133738423)
+0030: 5b5d 0923 7b6e 5331 3439 3538 3737 3635 ->  [].#{nS149587765
+0040: 3809 3762 3163 3161 3464 573f 7c7d 5467 ->  8.7b1c1a4dW?|}Tg
+0050: 2523 5536 374e 3936 3544 3938 3639 6778 ->  %#U67N965D9869gx
+0060: 5f5d 5e7a 7a22 0011                     ->  _]^zz"..
+yours:
+0000: 0956 2c4f 4444 3344 4232 3133 6e5c 207a ->  .V,ODD3DB213n\ z
+0010: 382d 3139 3639 3835 3139 3722 5e5c 2d43 ->  8-196985197"^\-C
+0020: 564b 3c7a 792d 3131 3631 3232 3838 3733 ->  VK<zy-1161228873
+0030: 295b 5d09 237b 6e53 3134 3935 3837 3736 ->  )[].#{nS14958776
+0040: 3538 0937 6231 6331 6134 6457 3f7c 7d54 ->  58.7b1c1a4dW?|}T
+0050: 6725 2355 3637 4e39 3635 4439 3836 3967 ->  g%#U67N965D9869g
+0060: 785f 5d5e 7a7a 2200                     ->  x_]^zz".
+

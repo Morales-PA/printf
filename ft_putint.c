@@ -6,7 +6,7 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:00:39 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/23 19:47:20 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:22:08 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_putint(int num)
 {
-	long temp;
+	long	temp;
 
 	temp = num;
 	if (temp < 0)

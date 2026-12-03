@@ -3,17 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 19:04:20 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/24 09:40:44 by juan             ###   ########.fr       */
+/*   Updated: 2026/12/03 18:09:58 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putstr(char *str)
+size_t	ft_putstr(char *str)
 {
-	while (*str)
-		ft_putchar(*str++);
+	size_t	i;
+
+	i = 0;
+	while (str[i])
+		ft_putchar(str[i++]);
+	return (i);
 }
+

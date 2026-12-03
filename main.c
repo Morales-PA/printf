@@ -2,11 +2,14 @@
 #include <stdio.h>
 #include <string.h>
 
-int	main(void)
+int main() 
 {
-	ft_printf("Hola %X", -1);
-	ft_printf("\n");
-	printf("Hola %X", -1);
-	// printf("%i",85.2);
-	// int x = strlen((char *)(&(int){85}));
+	int i = ft_printf("%s", "");
+	printf("%d",i);
+	// int *a= malloc(1);
+    // int i=85;
+	// ft_printf("%p", 255);
+	// printf("\n");
+	// printf("\n");
+	// printf("%x", 255);
 }

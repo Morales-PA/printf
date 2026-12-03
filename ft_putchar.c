@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putchar.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 20:43:10 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/03 19:41:33 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/11/24 09:41:32 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void ft_putchar(int c)
+void	ft_putchar(int c)
 {
 	write(1, &c, 1);
 }

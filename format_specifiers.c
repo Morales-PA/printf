@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   format_specifiers.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:09:48 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/23 21:26:48 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:18:24 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ void	format_specicifiers(unsigned char c, va_list va)
 		ft_putint(va_arg(va, int));
 	if (c == 'i')
 		ft_putint(va_arg(va, int));
-	/*if (c == 'u')
-		ft_putint(va_arg(va, unsigned int));*/
+	if (c == 'u')
+		ft_putint(va_arg(va, unsigned int)); // what is the difference between u and i
 	if (c == 'x')
-		ft_puthex(va_arg(va, unsigned int));
+		ft_puthex(va_arg(va, unsigned int), false);
 	if (c == 'X')
-		ft_puthex(va_arg(va, unsigned int));	
+		ft_puthex(va_arg(va, unsigned int), true);
 	if (c == '%')
 		ft_putchar('%');
 }

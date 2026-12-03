@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printf.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:08:12 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/23 17:47:59 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/11/25 23:54:08 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,18 @@
 // is argc and argv a va_list
 // Compoimd literals
 // Why are pointers not promoted
-// Why a potier is inmutable 
+// Why a potier is inmutable
 // pointer to null vs null
 int	ft_printf(char const *format, ...)
 {
-	unsigned int length;
-	va_list va;
-	size_t	i;
+	unsigned int	length;
+	va_list			va;
+	size_t			i;
 
 	if (!format)
 		return (-1);
 	length = 0;
-	va_start(va,format);
+	va_start(va, format);
 	i = 0;
 	while (format[i])
 	{

@@ -3,29 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ft_puthex.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:02:34 by jmorales          #+#    #+#             */
-/*   Updated: 2026/11/23 22:19:43 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/11/25 23:52:12 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	ft_puthex(unsigned int num)
-{
-	long	temp;
+#include "ft_printf.h"
 
-	temp = num;
-	if (temp < 0)
-	{
-		temp = -temp;
-		ft_putchar('-');
-	}
-	if (temp > 9)
-		ft_putint(temp / 10);
-	ft_putchar((temp % 10) + '0');
+static void	print_hex_char(unsigned int result, bool is_upper)
+{
+	if (result < 10)
+		ft_putchar(result + '0');
+	else if (is_upper)
+		ft_putchar(result - 10 + 'A');
+	else
+		ft_putchar(result - 10 + 'a');
 }
 
-void	main(void)
+void	ft_puthex(unsigned int num, bool is_upper)
 {
-	ft
+	if (num >= 16)
+		ft_puthex(num / 16, is_upper);
+	print_hex_char(num % 16, is_upper);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printf.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:08:12 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/03 18:11:05 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:35:16 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,11 @@ int	ft_printf(char const *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			format_specicifiers(format[++i], va);
+			length += format_specicifiers(format[++i], va);
 			i++;
 		}
 		else
-		{
-			ft_putchar(format[i++]);
-			length++;
-		}
+			length += ft_putchar(format[i++]);
 	}
 	va_end(va);
 	return (length);

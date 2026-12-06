@@ -3,26 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putint.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:00:39 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/03 17:22:08 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:46:15 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	ft_putint(int num)
+int	ft_putint(int num)
 {
+	int		chars_written;
 	long	temp;
 
+	chars_written = 0;
 	temp = num;
 	if (temp < 0)
 	{
 		temp = -temp;
-		ft_putchar('-');
+		chars_written = ft_putchar('-');
 	}
 	if (temp > 9)
-		ft_putint(temp / 10);
-	ft_putchar((temp % 10) + '0');
+		chars_written += ft_putint(temp / 10);
+	return (ft_putchar((temp % 10) + '0') + chars_written);
 }

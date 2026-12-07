@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printf.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
+/*   By: juan <juan@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:08:12 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/07 13:30:31 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:09:49 by juan             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,6 @@ int	ft_printf(char const *format, ...)
 		else
 			length += ft_putchar(format[i++]);
 	}
+	va_end(va);
 	return (length);
 }

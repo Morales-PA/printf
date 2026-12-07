@@ -6,36 +6,36 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:09:48 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/07 10:36:34 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:17:54 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	format_specicifiers(unsigned char c, va_list va)
+int	format_specicifiers(unsigned char c, va_list *va)
 {
-	int	chars_written;
+	unsigned long	temp;
 
-	chars_written = 0;
 	if (c == 'c')
-		chars_written = ft_putchar(va_arg(va, int));
+		return (ft_putchar(va_arg(*va, int)));
 	if (c == 's')
-		chars_written = ft_putstr(va_arg(va, char *));
-	if (c == 'p') {
-		unsigned long temp = (unsigned long)va_arg(va,void *);
+		return (ft_putstr(va_arg(*va, char *)));
+	if (c == 'p')
+	{
+		temp = (unsigned long)va_arg(*va, void *);
 		if (!temp)
 			return (ft_putstr("(nil)"));
-		chars_written = ft_putstr("0x") + ft_puthex_ptr(temp);
+		return (ft_putstr("0x") + ft_puthex_ptr(temp));
 	}
 	if (c == 'd' || c == 'i')
-		chars_written = ft_putint(va_arg(va, int));
+		return (ft_putint(va_arg(*va, int)));
 	if (c == 'u')
-		chars_written = ft_putuint(va_arg(va, unsigned int));
+		return (ft_putuint(va_arg(*va, unsigned int)));
 	if (c == 'x')
-		chars_written = ft_puthex(va_arg(va, unsigned int), false);
+		return (ft_puthex(va_arg(*va, unsigned int), false));
 	if (c == 'X')
-		chars_written = ft_puthex(va_arg(va, unsigned int), true);
+		return (ft_puthex(va_arg(*va, unsigned int), true));
 	if (c == '%')
-		chars_written = ft_putchar('%');
-	return (chars_written);
+		return (ft_putchar('%'));
+	return (0);
 }

@@ -6,22 +6,19 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:32:35 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/07 09:26:20 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:41:28 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PRINT
-# define PRINT
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
 # include <stdarg.h>
 # include <stdbool.h>
-# include <stdio.h>
 # include <unistd.h>
 
 int	ft_printf(char const *format, ...);
-
-int	format_specicifiers(unsigned char c, va_list va);
-
+int	format_specicifiers(unsigned char c, va_list *va);
 int	ft_putchar(int c);
 int	ft_putstr(char *str);
 int	ft_putint(int num);

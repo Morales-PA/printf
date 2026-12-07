@@ -1,1 +1,18 @@
 // what is the difference between u and i
+
+
+// Why is this code different output
+	int a = ft_printf("%p", "");
+	printf("\n");
+	printf("%d", a);
+	printf("\n");
+	int b = ft_printf("%p", "");
+	printf("\n");
+	printf("%d", b);
+
+// Why is jumping to next argument when using paco but not when testing
+	if (c == 'p') {
+		if ((unsigned long)va_arg(va,void *) == 0)
+			return (ft_putstr("(nil)"));
+		chars_written = ft_putstr("0x") + ft_puthex_ptr((unsigned long)va_arg(va,void *));
+	}

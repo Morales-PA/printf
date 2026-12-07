@@ -9,7 +9,7 @@ int main()
 	printf("\n");
 	printf("%d", a);
 	printf("\n");
-	int b = printf("%p", "");
+	int b = ft_printf("%p", "");
 	printf("\n");
 	printf("%d", b);
 	//int i = ft_printf("%s", "");

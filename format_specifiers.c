@@ -6,7 +6,7 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:09:48 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/07 09:39:23 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:36:34 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,10 @@ int	format_specicifiers(unsigned char c, va_list va)
 	if (c == 's')
 		chars_written = ft_putstr(va_arg(va, char *));
 	if (c == 'p') {
-		if ((unsigned long)va_arg(va,void *) == 0)
+		unsigned long temp = (unsigned long)va_arg(va,void *);
+		if (!temp)
 			return (ft_putstr("(nil)"));
-		chars_written = ft_putstr("0x") + ft_puthex_ptr((unsigned long)va_arg(va,void *));
+		chars_written = ft_putstr("0x") + ft_puthex_ptr(temp);
 	}
 	if (c == 'd' || c == 'i')
 		chars_written = ft_putint(va_arg(va, int));

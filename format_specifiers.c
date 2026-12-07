@@ -6,13 +6,13 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:09:48 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/07 11:17:54 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:27:20 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	format_specicifiers(unsigned char c, va_list *va)
+int	format_specifiers(unsigned char c, va_list *va)
 {
 	unsigned long	temp;
 
@@ -37,5 +37,5 @@ int	format_specicifiers(unsigned char c, va_list *va)
 		return (ft_puthex(va_arg(*va, unsigned int), true));
 	if (c == '%')
 		return (ft_putchar('%'));
-	return (0);
+	return (-1);
 }

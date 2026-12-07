@@ -6,7 +6,7 @@
 /*   By: jmorales <jmorales@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:08:12 by jmorales          #+#    #+#             */
-/*   Updated: 2026/12/07 11:04:11 by jmorales         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:27:55 by jmorales         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	ft_printf(char const *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			length += format_specicifiers(format[++i], &va);
+			length += format_specifiers(format[++i], &va);
 			i++;
 		}
 		else

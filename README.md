@@ -1,6 +1,7 @@
-*This project has been created by jmorales.*
-
-# ft\_printf
+<div align="center">
+  <h1 style="border-bottom: none;">Printf Project</h1>
+  <p>This project has been created as a part of 42 curriculum by jmorales.</p>
+</div>
 
 ## Description
 

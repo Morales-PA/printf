@@ -1,15 +1,15 @@
 #include "ft_printf.h"
 #include <stdio.h>
 #include <string.h>
-
+#include <limits.h>
 
 int main() 
 {
-	int a = ft_printf("%p", NULL);
+	int a = ft_printf("%p", "");
 	printf("\n");
 	printf("%d", a);
 	printf("\n");
-	int b = printf("%p", NULL);
+	int b = printf("%p", "");
 	printf("\n");
 	printf("%d", b);
 	//int i = ft_printf("%s", "");
